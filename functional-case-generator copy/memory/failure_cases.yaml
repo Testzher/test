@@ -1,0 +1,23 @@
+cases:
+- case_id: lifecycle-6f4922f4
+  timestamp: '2026-06-13T16:58:34'
+  context: 生成质量报告
+  what_wrong: P0 用例生命周期顺序违规 18 处
+  why_wrong: 删除类用例或步骤未置尾，或新建/编辑/查询顺序颠倒
+  how_fixed: 同模块 P0 遵循：新建→编辑→查询→状态类→删除；删除步骤置末
+  linked_rule: lifecycle-default
+  module: ''
+  source: quality_report:docs/example_test_cases.md
+  verify_count: 1
+  fail_count: 0
+- case_id: cap-guard-1679091c
+  timestamp: '2026-06-13T16:58:34'
+  context: capability_guard 剔除
+  what_wrong: 6 条用例将分页/搜索/筛选等通用能力误标为独立业务功能点
+  why_wrong: ''
+  how_fixed: 能力点守卫过滤；功能点应写 PRD 业务模块标题
+  linked_rule: feature-point-prd-heading
+  module: ''
+  source: quality_report:docs/example_test_cases.md
+  verify_count: 1
+  fail_count: 0

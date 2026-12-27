@@ -1,0 +1,69 @@
+# 任务 1 变更清单：ui-aitest CASES_DIR 环境变量
+
+## 1. e:\0420\ui-aitest\config.py（修改）
+
+### before
+```python
+CASES_DIR = ROOT_DIR / "cases"
+```
+
+### after
+```python
+_cases_env = os.getenv("CASES_DIR", "").strip()
+CASES_DIR = Path(_cases_env) if _cases_env else (ROOT_DIR / "cases")
+```
+
+### 说明
+- 读取 `CASES_DIR` 环境变量（trim 空白）
+- 有值时用 `Path(_cases_env)` 作为用例目录
+- 无值时保持原默认 `ROOT_DIR / "cases"`
+
+---
+
+## 2. e:\0420\ui-aitest\tests\test_config_cases_dir.py（新建）
+
+### 完整内容
+```python
+from __future__ import annotations
+
+import importlib
+import os
+from pathlib import Path
+
+
+def test_cases_dir_env_override(tmp_path, monkeypatch):
+    custom = tmp_path / "only_me"
+    custom.mkdir()
+    monkeypatch.setenv("CASES_DIR", str(custom))
+    import config as cfg
+    importlib.reload(cfg)
+    assert Path(cfg.CASES_DIR).resolve() == custom.resolve()
+    monkeypatch.delenv("CASES_DIR", raising=False)
+    importlib.reload(cfg)
+```
+
+### 说明
+- TDD 单测：设置 `CASES_DIR` 后 reload config，断言路径等于自定义目录
+- 清除 env 后 reload，为后续扩展默认回退行为预留（简报给定模板）
+
+---
+
+## 3. e:\0420\ui-aitest\README.md（修改）
+
+### before（配置列表片段）
+```markdown
+- `RUN_MODE=generate|regress`（见下）
+- `STEP_WAIT_MS=2000`（每步执行前等待）
+- `CODE_RETRY=1`（代码执行失败带错重试次数）
+```
+
+### after
+```markdown
+- `RUN_MODE=generate|regress`（见下）
+- `STEP_WAIT_MS=2000`（每步执行前等待）
+- `CODE_RETRY=1`（代码执行失败带错重试次数）
+- `CASES_DIR=`（可选，绝对路径；用于只跑生成目录，避免误扫 `cases/` 下手写样例。联调时由功能用例生成器子进程注入，例如 `cases/_generated/<job_id>/`）
+```
+
+### 说明
+- 补充 `CASES_DIR` 配置说明及联调注入场景

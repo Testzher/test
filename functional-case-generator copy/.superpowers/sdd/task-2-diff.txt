@@ -1,0 +1,25 @@
+# 任务 2 变更清单（无 git，手工整理）
+
+## 修改：src/utils/artifact_layout.py
+
++def functional_cases_runs_dir(project_root: Path, settings: Optional[Dict[str, Any]] = None) -> Path:
++    """settings 中 functional_cases.runs_subdir，缺省 'runs'。"""
++    sub = (_fc_cfg(settings).get("runs_subdir") or "runs")
++    return functional_cases_root(project_root, settings) / str(sub).strip()
+
+## 新建：src/execution/__init__.py
+
+（空文件，包初始化）
+
+## 新建：src/execution/run_registry.py
+
++ RunMeta dataclass（run_id, markdown_path, xmind_path, source_name, created_at）
++ runs_dir(project_root, settings?) -> Path
++ save_run(project_root, markdown, xmind_path, source_name="", settings?) -> str
++ load_run_markdown(project_root, run_id, settings?) -> Path
++ _validate_run_id：^[A-Za-z0-9_-]+$
++ _make_run_id：YYYYMMDD_HHMMSS_<8hex>
+
+## 新建：tests/test_run_registry.py
+
++ test_save_and_load_run：save_run + load_run_markdown 往返断言

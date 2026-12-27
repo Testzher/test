@@ -1,0 +1,42 @@
+---
+alwaysApply: true
+---
+
+---
+description: Python API 接⼝测试规范
+globs: ["**/test_*.py", "**/*_test.py", "**/conftest.py"]
+alwaysApply: false
+---
+# Python API 测试规范
+## 测试框架
+- pytest + requests + pytest-html
+## 项⽬结构
+api-tests/
+├── conftest.py # pytest 配置和 fixtures
+├── config.py # 测试配置
+├── utils/
+│ ├── api_client.py # API 客户端封装
+│ └── assertions.py # ⾃定义断⾔
+├── tests/
+│ ├── test_user.py # ⽤户接⼝测试
+│ ├── test_order.py # 订单接⼝测试
+│ └── ...
+├── data/
+│ └── test_data.json # 测试数据
+├── reports/ # 测试报告
+├── requirements.txt # 依赖
+└── pytest.ini # pytest 配置
+## 测试覆盖要求
+1. 正常场景：正确参数返回正确结果
+2. 参数验证：缺失参数、错误类型、边界值
+3. 权限验证：未登录、⽆权限、Token 过期
+4. 业务逻辑：各种业务状态
+## 命名规范
+- 测试⽂件：test_模块名.py
+- 测试类：Test模块名
+- 测试⽅法：test_场景描述
+## 断⾔规范
+- 验证状态码
+- 验证响应结构
+- 验证关键字段值
+- 验证错误信息

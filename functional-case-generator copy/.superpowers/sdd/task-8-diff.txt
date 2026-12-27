@@ -1,0 +1,233 @@
+--- a/static/web/index.html
++++ b/static/web/index.html
+@@ -119,6 +119,55 @@
+     .status.ok {
+       color: var(--accent);
+     }
++
++    .panel {
++      margin-top: 20px;
++      background: var(--surface);
++      border: 1px solid var(--border);
++      border-radius: 12px;
++      padding: 24px;
++      display: grid;
++      gap: 18px;
++    }
++
++    .panel h2 {
++      margin: 0;
++      font-size: 1.1rem;
++      font-weight: 650;
++    }
++
++    input[type="url"],
++    input[type="text"] {
++      width: 100%;
++      padding: 10px 12px;
++      border: 1px solid var(--border);
++      border-radius: 8px;
++      font-size: 0.9rem;
++      background: #fafbfc;
++      color: var(--text);
++    }
++
++    input[type="url"]:focus,
++    input[type="text"]:focus {
++      outline: 2px solid rgba(15, 110, 86, 0.25);
++      border-color: var(--accent);
++    }
++
++    #report-link {
++      display: none;
++      color: var(--accent);
++      font-weight: 600;
++      font-size: 0.9rem;
++      text-decoration: none;
++    }
++
++    #report-link:hover {
++      text-decoration: underline;
++    }
++
++    #report-link.visible {
++      display: inline-block;
++    }
+   </style>
+ </head>
+ <body>
+@@ -136,6 +185,24 @@
+       <button id="submit-btn" type="submit">生成并下载 XMind</button>
+       <div id="status" class="status" role="status" aria-live="polite"></div>
+     </form>
++
++    <section class="panel" id="execute-panel" aria-label="执行用例">
++      <h2>执行用例</h2>
++      <label>
++        BASE_URL
++        <span class="hint">被测站点地址；可留空则用 ui-aitest/.env</span>
++        <input
++          id="base-url-input"
++          type="text"
++          name="base_url"
++          placeholder="被测地址，可留空则用 ui-aitest/.env"
++          autocomplete="url"
++        />
++      </label>
++      <button id="execute-btn" type="button" disabled>执行用例</button>
++      <div id="exec-status" class="status" role="status" aria-live="polite"></div>
++      <a id="report-link" href="#" target="_blank" rel="noopener noreferrer">打开报告</a>
++    </section>
+   </main>
+ 
+   <script>
+@@ -144,10 +211,58 @@
+       const fileInput = document.getElementById("file-input");
+       const submitBtn = document.getElementById("submit-btn");
+       const statusEl = document.getElementById("status");
++      const baseUrlInput = document.getElementById("base-url-input");
++      const executeBtn = document.getElementById("execute-btn");
++      const execStatusEl = document.getElementById("exec-status");
++      const reportLink = document.getElementById("report-link");
++
++      let lastRunId = null;
++      const POLL_MS = 2000;
+ 
+       function setStatus(message, type) {
+         statusEl.textContent = message || "";
+         statusEl.className = "status" + (type ? " " + type : "");
++      }
++
++      function setExecStatus(message, type) {
++        execStatusEl.textContent = message || "";
++        execStatusEl.className = "status" + (type ? " " + type : "");
++      }
++
++      function hideReportLink() {
++        reportLink.classList.remove("visible");
++        reportLink.removeAttribute("href");
++      }
++
++      function showReportLink(url) {
++        if (!url) {
++          hideReportLink();
++          return;
++        }
++        reportLink.href = url;
++        reportLink.classList.add("visible");
++      }
++
++      function sleep(ms) {
++        return new Promise(function (resolve) {
++          setTimeout(resolve, ms);
++        });
++      }
++
++      function formatJobSummary(job) {
++        const rewrite = job.rewrite || {};
++        const execution = job.execution || {};
++        const parts = [
++          "改写 total=" + (rewrite.total != null ? rewrite.total : 0) +
++            " ok=" + (rewrite.ok != null ? rewrite.ok : 0) +
++            " failed=" + (rewrite.failed != null ? rewrite.failed : 0),
++          "执行 passed=" + (execution.passed != null ? execution.passed : 0) +
++            " failed=" + (execution.failed != null ? execution.failed : 0) +
++            " exit_code=" +
++            (execution.exit_code != null ? execution.exit_code : "null"),
++        ];
++        if (job.message) parts.push(job.message);
++        return parts.join("；");
+       }
+ 
+       function downloadBlob(blob, filename) {
+@@ -203,6 +318,7 @@
+ 
+         submitBtn.disabled = true;
+         setStatus("生成中，请稍候…（可能需要一两分钟）");
++        hideReportLink();
+ 
+         try {
+           const response = await fetch("/generate-test-cases/", {
+@@ -254,10 +370,82 @@
+           );
+           downloadBlob(blob, filename);
+           setStatus("生成成功，已开始下载：" + filename, "ok");
++
++          lastRunId = response.headers.get("X-Run-Id");
++          if (lastRunId) {
++            executeBtn.disabled = false;
++            setExecStatus("已生成，可填写 BASE_URL 后执行用例。run_id=" + lastRunId, "ok");
++          } else {
++            executeBtn.disabled = true;
++            setExecStatus("未返回 run_id，请重启服务后再生成。", "error");
++          }
+         } catch (err) {
+           setStatus(err.message || String(err), "error");
+         } finally {
+           submitBtn.disabled = false;
++        }
++      });
++
++      executeBtn.addEventListener("click", async function () {
++        if (!lastRunId) return;
++
++        executeBtn.disabled = true;
++        hideReportLink();
++        setExecStatus("正在启动执行任务…");
++
++        try {
++          const fd = new FormData();
++          fd.append("run_id", lastRunId);
++          fd.append("base_url", (baseUrlInput.value || "").trim());
++
++          const start = await fetch("/execute-test-cases/", {
++            method: "POST",
++            body: fd,
++          });
++          if (!start.ok) {
++            throw new Error(await parseError(start));
++          }
++
++          const startData = await start.json();
++          const jobId = startData && startData.job_id;
++          if (!jobId) {
++            throw new Error("未返回 job_id，请检查服务是否为最新版本。");
++          }
++
++          setExecStatus("任务已创建（job_id=" + jobId + "），等待执行…");
++
++          while (true) {
++            await sleep(POLL_MS);
++            const poll = await fetch("/execute-test-cases/" + encodeURIComponent(jobId));
++            if (!poll.ok) {
++              throw new Error(await parseError(poll));
++            }
++            const job = await poll.json();
++            const status = job.status || "";
++
++            if (status === "pending") {
++              setExecStatus("排队中… job_id=" + jobId);
++            } else if (status === "rewriting") {
++              setExecStatus("正在改写用例（rewriting）… job_id=" + jobId);
++            } else if (status === "running") {
++              setExecStatus("正在执行用例（running）… job_id=" + jobId);
++            } else if (status === "done") {
++              setExecStatus("执行完成。" + formatJobSummary(job), "ok");
++              if (job.report_url) showReportLink(job.report_url);
++              break;
++            } else if (status === "failed") {
++              setExecStatus("执行失败。" + formatJobSummary(job), "error");
++              if (job.report_url) showReportLink(job.report_url);
++              break;
++            } else {
++              setExecStatus("未知状态：" + status + "。" + formatJobSummary(job), "error");
++              break;
++            }
++          }
++        } catch (err) {
++          setExecStatus(err.message || String(err), "error");
++        } finally {
++          executeBtn.disabled = !lastRunId;
+         }
+       });
+     })();

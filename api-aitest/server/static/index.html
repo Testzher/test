@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flow / 用例 / 执行 · API Scenario</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a222d;
+      --panel-2: #232d3b;
+      --border: #2f3b4c;
+      --text: #e7eef7;
+      --muted: #8b9bb0;
+      --accent: #3d9cfd;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "Cascadia Code", "Consolas", "SF Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #1a3a5c 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #14352f 0%, transparent 50%),
+        var(--bg);
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 8px 8px 0 0;
+      padding: 10px 16px;
+      margin-bottom: -1px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      background: rgba(61, 156, 253, 0.08);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; gap: 16px; }
+    @media (min-width: 800px) {
+      .row-2 { grid-template-columns: 1fr 1fr; }
+      .row-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .req::after { content: " *"; color: var(--danger); }
+    input, button, select, textarea { font: inherit; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 12px 14px;
+      outline: none;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(61, 156, 253, 0.2);
+    }
+    select option { background: var(--panel); color: var(--text); }
+    .upload {
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      transition: border-color .15s, background .15s;
+    }
+    .upload:hover, .upload.dragover {
+      border-color: var(--accent);
+      background: var(--panel-2);
+    }
+    .upload input[type="file"] {
+      width: 100%;
+      color: var(--text);
+    }
+    .file-meta {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-family: var(--mono);
+      word-break: break-all;
+    }
+    .file-meta.ready { color: var(--ok); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    button.primary, button.ghost, button.tab {
+      border-radius: 10px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.primary {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff;
+    }
+    button.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .result {
+      margin-top: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: none;
+    }
+    .result.show { display: block; }
+    .result.ok { border-color: rgba(74, 222, 128, 0.45); }
+    .result.err { border-color: rgba(248, 113, 113, 0.55); }
+    .result h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .download-bar {
+      margin: 0 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .download-bar a {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+    }
+    .download-bar a.secondary {
+      background: linear-gradient(135deg, #64748b, #475569);
+    }
+    .download-bar a:hover { filter: brightness(1.08); }
+    .kv { display: grid; gap: 8px; font-size: 0.92rem; }
+    .kv div {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--panel-2);
+      border-radius: 8px;
+    }
+    .kv span:first-child { color: var(--muted); }
+    .kv code {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      word-break: break-all;
+    }
+    .warn { margin-top: 12px; color: #fbbf24; font-size: 0.85rem; }
+    .warn ul { margin: 6px 0 0; padding-left: 18px; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+    .status { margin-left: auto; align-self: center; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>场景化 Flow / 用例 / 执行</h1>
+      <p>同一服务内完成三步：生成 YAML Flow → 生成 pytest 用例 → 隔离执行并产出 HTML 报告。</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="flow" role="tab" aria-selected="true">生成 Flow</button>
+      <button type="button" class="tab" data-tab="cases" role="tab" aria-selected="false">生成用例</button>
+      <button type="button" class="tab" data-tab="run" role="tab" aria-selected="false">执行测试</button>
+    </nav>
+
+    <!-- ========== Tab: Flow ========== -->
+    <div class="panel active" id="panel-flow" role="tabpanel">
+      <form id="formFlow" class="grid" enctype="multipart/form-data">
+        <div class="grid row-2">
+          <div>
+            <label class="req" for="api_doc">api_doc（接口文档文件）</label>
+            <div class="upload" id="apiDrop">
+              <input id="api_doc" name="api_doc" type="file" accept=".json,.yaml,.yml,.md,.txt,application/json,text/*" required />
+              <div class="file-meta" id="apiMeta">未选择文件</div>
+            </div>
+            <p class="hint">支持 OpenAPI / Swagger / Postman / YAML / JSON / MD</p>
+          </div>
+          <div>
+            <label class="req" for="chain_doc">chain_doc（链路文档文件）</label>
+            <div class="upload" id="chainDrop">
+              <input id="chain_doc" name="chain_doc" type="file" accept=".md,.txt,.yaml,.yml,.json,text/*" required />
+              <div class="file-meta" id="chainMeta">未选择文件</div>
+            </div>
+            <p class="hint">推荐 Markdown：<code>[1] METHOD /path</code>、<code>## F1 — 场景名</code></p>
+          </div>
+        </div>
+
+        <div class="grid row-3">
+          <div>
+            <label for="flow_project_name">project_name</label>
+            <input id="flow_project_name" name="project_name" type="text" placeholder="例如 newbee-mall" />
+          </div>
+          <div>
+            <label for="flow_version">version</label>
+            <input id="flow_version" name="version" type="text" placeholder="例如 1.0.0" />
+          </div>
+          <div>
+            <label for="flow_prompt">prompt（可选）</label>
+            <input id="flow_prompt" name="prompt" type="text" placeholder="额外生成提示" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="flowSubmit">生成 Flow</button>
+          <button type="button" class="ghost" id="flowReset">清空</button>
+          <span class="status" id="flowStatus"></span>
+        </div>
+      </form>
+
+      <section class="result" id="flowResult">
+        <h2 id="flowResultTitle">结果</h2>
+        <div class="download-bar" id="flowDownloadBar" hidden>
+          <a id="flowDownloadLink" href="#">下载 Flow 文件</a>
+        </div>
+        <div class="kv" id="flowResultBody"></div>
+        <div class="warn" id="flowWarnings" hidden>
+          <strong>警告</strong>
+          <ul id="flowWarnList"></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== Tab: Testcases ========== -->
+    <div class="panel" id="panel-cases" role="tabpanel">
+      <form id="formCases" class="grid" enctype="multipart/form-data">
+        <div>
+          <label class="req" for="flow_select">flow_file（已有 Flow）</label>
+          <select id="flow_select" name="flow_file">
+            <option value="">加载中…</option>
+          </select>
+          <p class="hint">来自 <code>generated/flows/</code>；也可下方上传覆盖</p>
+        </div>
+
+        <div>
+          <label for="flow_upload">或上传 Flow 文件</label>
+          <div class="upload" id="flowUploadDrop">
+            <input id="flow_upload" name="flow_upload" type="file" accept=".yaml,.yml,.json,text/*" />
+            <div class="file-meta" id="flowUploadMeta">未选择（可选）</div>
+          </div>
+        </div>
+
+        <div class="grid row-3">
+          <div>
+            <label for="case_project_name">project_name</label>
+            <input id="case_project_name" name="project_name" type="text" placeholder="例如 newbee-mall" />
+          </div>
+          <div>
+            <label for="case_version">version</label>
+            <input id="case_version" name="version" type="text" placeholder="例如 1.0.0" />
+          </div>
+          <div>
+            <label for="case_prompt">prompt（可选）</label>
+            <input id="case_prompt" name="prompt" type="text" placeholder="特殊场景 / 数据要求" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="caseSubmit">生成用例</button>
+          <button type="button" class="ghost" id="caseRefreshFlows">刷新 Flow 列表</button>
+          <button type="button" class="ghost" id="caseReset">清空</button>
+          <span class="status" id="caseStatus"></span>
+        </div>
+      </form>
+
+      <section class="result" id="caseResult">
+        <h2 id="caseResultTitle">结果</h2>
+        <div class="download-bar" id="caseDownloadBar" hidden>
+          <a id="caseDownloadLink" href="#">下载完整用例清单 (JSON)</a>
+          <a id="caseMdLink" href="#" hidden>下载可读清单 (MD)</a>
+          <a id="caseZipLink" href="#" hidden>下载全部产物 (ZIP)</a>
+        </div>
+        <div class="kv" id="caseResultBody"></div>
+      </section>
+    </div>
+
+    <!-- ========== Tab: Execute ========== -->
+    <div class="panel" id="panel-run" role="tabpanel">
+      <form id="formRun" class="grid" enctype="multipart/form-data">
+        <div>
+          <label for="test_select">已有用例（项目内）</label>
+          <select id="test_select" name="test_case_path">
+            <option value="">加载中…</option>
+          </select>
+          <p class="hint">来自 <code>generated/tests/</code> 与 <code>tests/</code>；也可下方上传覆盖</p>
+        </div>
+
+        <div class="grid row-2">
+          <div>
+            <label for="test_case_file">或上传 test_case_file（.py / .zip）</label>
+            <div class="upload" id="caseFileDrop">
+              <input id="test_case_file" name="test_case_file" type="file" accept=".py,.zip,text/x-python,application/zip" />
+              <div class="file-meta" id="caseFileMeta">未选择（可选）</div>
+            </div>
+          </div>
+          <div>
+            <label for="test_data">test_data（可选）</label>
+            <div class="upload" id="dataDrop">
+              <input id="test_data" name="test_data" type="file" accept=".json,.yaml,.yml,.txt,application/json,text/*" />
+              <div class="file-meta" id="dataMeta">未选择（可选）</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="test_data_json">或粘贴 test_data JSON</label>
+          <textarea id="test_data_json" name="test_data_json" placeholder='{"key": "value"}'></textarea>
+        </div>
+
+        <div class="grid row-3">
+          <div>
+            <label for="environment">environment</label>
+            <select id="environment" name="environment">
+              <option value="dev" selected>dev</option>
+              <option value="staging">staging</option>
+              <option value="prod">prod</option>
+            </select>
+          </div>
+          <div>
+            <label for="parallel">parallel</label>
+            <select id="parallel" name="parallel">
+              <option value="false" selected>false（串行）</option>
+              <option value="true">true（并行，需 pytest-xdist）</option>
+            </select>
+          </div>
+          <div>
+            <label for="timeout">timeout（秒）</label>
+            <input id="timeout" name="timeout" type="text" value="600" placeholder="600" />
+          </div>
+        </div>
+
+        <div class="grid row-2">
+          <div>
+            <label for="base_url">base_url（可选覆盖）</label>
+            <input id="base_url" name="base_url" type="text" placeholder="例如 http://localhost:28019" />
+          </div>
+          <div>
+            <label for="framework">framework（可选）</label>
+            <select id="framework" name="framework">
+              <option value="" selected>自动检测</option>
+              <option value="pytest">pytest</option>
+              <option value="unittest">unittest</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="runSubmit">执行测试</button>
+          <button type="button" class="ghost" id="runRefreshTests">刷新用例列表</button>
+          <button type="button" class="ghost" id="runReset">清空</button>
+          <span class="status" id="runStatus"></span>
+        </div>
+      </form>
+
+      <section class="result" id="runResult">
+        <h2 id="runResultTitle">结果</h2>
+        <div class="download-bar" id="runDownloadBar" hidden>
+          <a id="runReportLink" href="#" target="_blank" rel="noopener">打开 HTML 报告</a>
+          <a id="runLogLink" href="#" class="secondary" target="_blank" rel="noopener">下载执行日志</a>
+        </div>
+        <div class="kv" id="runResultBody"></div>
+        <div class="warn" id="runWarnings" hidden>
+          <strong>警告</strong>
+          <ul id="runWarnList"></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- tabs ---------- */
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.tab;
+        document.querySelectorAll(".tab").forEach((t) => {
+          t.classList.toggle("active", t === btn);
+          t.setAttribute("aria-selected", t === btn ? "true" : "false");
+        });
+        document.querySelectorAll(".panel").forEach((p) => {
+          p.classList.toggle("active", p.id === `panel-${id}`);
+        });
+        if (id === "cases") loadFlowList();
+        if (id === "run") loadTestList();
+      });
+    });
+
+    /* ---------- shared helpers ---------- */
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+    function row(k, v) {
+      return `<div><span>${k}</span><span><code>${escapeHtml(String(v ?? ""))}</code></span></div>`;
+    }
+    function formatSize(n) {
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / 1024 / 1024).toFixed(1)} MB`;
+    }
+    function bindMeta(input, meta) {
+      input.addEventListener("change", () => {
+        const f = input.files && input.files[0];
+        if (!f) {
+          meta.textContent = meta.dataset.empty || "未选择文件";
+          meta.classList.remove("ready");
+          return;
+        }
+        meta.textContent = `${f.name}（${formatSize(f.size)}）`;
+        meta.classList.add("ready");
+      });
+    }
+    function bindDrop(zone, input) {
+      ["dragenter", "dragover"].forEach((ev) => {
+        zone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          zone.classList.add("dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((ev) => {
+        zone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          zone.classList.remove("dragover");
+        });
+      });
+      zone.addEventListener("drop", (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files.length) {
+          input.files = files;
+          input.dispatchEvent(new Event("change"));
+        }
+      });
+    }
+    function parseError(data, status) {
+      const detail = data && data.detail;
+      if (Array.isArray(detail)) {
+        return detail.map((d) => d.msg || JSON.stringify(d)).join("; ");
+      }
+      if (status === 404 || detail === "Not Found") {
+        return (
+          "接口不存在 (404 Not Found)。请在 api-aitest 目录重启服务后重试：" +
+          "python -m server（需包含 /api/execute-tests）"
+        );
+      }
+      return detail || (data && data.message) || `HTTP ${status}`;
+    }
+
+    /* ---------- Flow tab ---------- */
+    const formFlow = document.getElementById("formFlow");
+    const flowResult = document.getElementById("flowResult");
+    const flowResultTitle = document.getElementById("flowResultTitle");
+    const flowResultBody = document.getElementById("flowResultBody");
+    const flowWarnings = document.getElementById("flowWarnings");
+    const flowWarnList = document.getElementById("flowWarnList");
+    const flowStatus = document.getElementById("flowStatus");
+    const flowSubmit = document.getElementById("flowSubmit");
+    const flowDownloadBar = document.getElementById("flowDownloadBar");
+    const flowDownloadLink = document.getElementById("flowDownloadLink");
+    const apiInput = document.getElementById("api_doc");
+    const chainInput = document.getElementById("chain_doc");
+    const apiMeta = document.getElementById("apiMeta");
+    const chainMeta = document.getElementById("chainMeta");
+
+    bindMeta(apiInput, apiMeta);
+    bindMeta(chainInput, chainMeta);
+    bindDrop(document.getElementById("apiDrop"), apiInput);
+    bindDrop(document.getElementById("chainDrop"), chainInput);
+
+    document.getElementById("flowReset").addEventListener("click", () => {
+      formFlow.reset();
+      apiMeta.textContent = "未选择文件";
+      chainMeta.textContent = "未选择文件";
+      apiMeta.classList.remove("ready");
+      chainMeta.classList.remove("ready");
+      flowResult.classList.remove("show", "ok", "err");
+      flowDownloadBar.hidden = true;
+      flowStatus.textContent = "";
+    });
+
+    formFlow.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!apiInput.files.length || !chainInput.files.length) {
+        showFlowErr("请上传 api_doc 与 chain_doc 文件");
+        return;
+      }
+      flowSubmit.disabled = true;
+      flowStatus.textContent = "生成中…";
+      flowResult.classList.remove("show", "ok", "err");
+      flowDownloadBar.hidden = true;
+
+      const fd = new FormData();
+      fd.append("api_doc", apiInput.files[0]);
+      fd.append("chain_doc", chainInput.files[0]);
+      const project = document.getElementById("flow_project_name").value.trim();
+      const version = document.getElementById("flow_version").value.trim();
+      const prompt = document.getElementById("flow_prompt").value.trim();
+      if (project) fd.append("project_name", project);
+      if (version) fd.append("version", version);
+      if (prompt) fd.append("prompt", prompt);
+
+      try {
+        const resp = await fetch("/api/generate-flow", { method: "POST", body: fd });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(parseError(data, resp.status));
+        showFlowOk(data);
+        flowStatus.textContent = "完成";
+        // 生成成功后刷新用例页下拉
+        loadFlowList(data.flow_file_name);
+      } catch (err) {
+        showFlowErr(err.message || String(err));
+        flowStatus.textContent = "失败";
+      } finally {
+        flowSubmit.disabled = false;
+      }
+    });
+
+    function showFlowOk(data) {
+      flowResult.classList.add("show", "ok");
+      flowResultTitle.textContent = "生成成功";
+      const dl = data.download_url
+        || `/api/download-flow/${encodeURIComponent(data.flow_file_name)}`;
+      flowDownloadLink.href = dl;
+      flowDownloadLink.textContent = `下载 ${data.flow_file_name || "Flow 文件"}`;
+      flowDownloadBar.hidden = false;
+      flowResultBody.innerHTML = [
+        row("文件名", data.flow_file_name),
+        row("下载地址", dl),
+        row("路径", data.flow_file_path),
+        row("项目", data.project_name),
+        row("版本", data.version),
+        row("生成时间", data.created_at),
+        row("接口文档", data.api_doc_filename || "-"),
+        row("链路文档", data.chain_doc_filename || "-"),
+        row("场景", (data.scenario_ids || []).join(", ") || "-"),
+        row("场景数", data.scenario_count),
+        row("文档格式", data.api_format || "-"),
+      ].join("");
+      const list = data.warnings || [];
+      if (!list.length) {
+        flowWarnings.hidden = true;
+        flowWarnList.innerHTML = "";
+      } else {
+        flowWarnings.hidden = false;
+        flowWarnList.innerHTML = list.map((w) => `<li>${escapeHtml(w)}</li>`).join("");
+      }
+    }
+    function showFlowErr(msg) {
+      flowResult.classList.add("show", "err");
+      flowResultTitle.textContent = "生成失败";
+      flowDownloadBar.hidden = true;
+      flowResultBody.innerHTML = row("错误", msg);
+      flowWarnings.hidden = true;
+    }
+
+    /* ---------- Cases tab ---------- */
+    const formCases = document.getElementById("formCases");
+    const caseResult = document.getElementById("caseResult");
+    const caseResultTitle = document.getElementById("caseResultTitle");
+    const caseResultBody = document.getElementById("caseResultBody");
+    const caseStatus = document.getElementById("caseStatus");
+    const caseSubmit = document.getElementById("caseSubmit");
+    const caseDownloadBar = document.getElementById("caseDownloadBar");
+    const caseDownloadLink = document.getElementById("caseDownloadLink");
+    const caseMdLink = document.getElementById("caseMdLink");
+    const caseZipLink = document.getElementById("caseZipLink");
+    const flowSelect = document.getElementById("flow_select");
+    const flowUpload = document.getElementById("flow_upload");
+    const flowUploadMeta = document.getElementById("flowUploadMeta");
+    flowUploadMeta.dataset.empty = "未选择（可选）";
+
+    bindMeta(flowUpload, flowUploadMeta);
+    bindDrop(document.getElementById("flowUploadDrop"), flowUpload);
+
+    async function loadFlowList(preferName) {
+      try {
+        const resp = await fetch("/api/list-flows");
+        const data = await resp.json();
+        const flows = (data && data.flows) || [];
+        flowSelect.innerHTML = "";
+        if (!flows.length) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "暂无 Flow，请先在「生成 Flow」页签生成";
+          flowSelect.appendChild(opt);
+          return;
+        }
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = `请选择 Flow（共 ${flows.length} 个）`;
+        flowSelect.appendChild(placeholder);
+        flows.forEach((f) => {
+          const opt = document.createElement("option");
+          opt.value = f.name;
+          opt.textContent = `${f.name}（${formatSize(f.size)}）`;
+          flowSelect.appendChild(opt);
+        });
+        if (preferName) {
+          flowSelect.value = preferName;
+        }
+      } catch (err) {
+        flowSelect.innerHTML = "";
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "加载失败：" + (err.message || err);
+        flowSelect.appendChild(opt);
+      }
+    }
+
+    document.getElementById("caseRefreshFlows").addEventListener("click", () => loadFlowList());
+    document.getElementById("caseReset").addEventListener("click", () => {
+      formCases.reset();
+      flowUploadMeta.textContent = "未选择（可选）";
+      flowUploadMeta.classList.remove("ready");
+      caseResult.classList.remove("show", "ok", "err");
+      caseDownloadBar.hidden = true;
+      caseMdLink.hidden = true;
+      caseZipLink.hidden = true;
+      caseStatus.textContent = "";
+      loadFlowList();
+    });
+
+    formCases.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const hasUpload = flowUpload.files && flowUpload.files.length;
+      const selected = flowSelect.value.trim();
+      if (!hasUpload && !selected) {
+        showCaseErr("请选择已有 Flow，或上传 Flow 文件");
+        return;
+      }
+
+      caseSubmit.disabled = true;
+      caseStatus.textContent = "生成中…";
+      caseResult.classList.remove("show", "ok", "err");
+      caseDownloadBar.hidden = true;
+
+      const fd = new FormData();
+      if (hasUpload) {
+        fd.append("flow_upload", flowUpload.files[0]);
+      } else {
+        fd.append("flow_file", selected);
+      }
+      const project = document.getElementById("case_project_name").value.trim();
+      const version = document.getElementById("case_version").value.trim();
+      const prompt = document.getElementById("case_prompt").value.trim();
+      if (project) fd.append("project_name", project);
+      if (version) fd.append("version", version);
+      if (prompt) fd.append("prompt", prompt);
+
+      try {
+        const resp = await fetch("/api/generate-testcases", { method: "POST", body: fd });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(parseError(data, resp.status));
+        showCaseOk(data);
+        caseStatus.textContent = "完成";
+      } catch (err) {
+        showCaseErr(err.message || String(err));
+        caseStatus.textContent = "失败";
+      } finally {
+        caseSubmit.disabled = false;
+      }
+    });
+
+    function showCaseOk(data) {
+      caseResult.classList.add("show", "ok");
+      caseResultTitle.textContent = "生成成功";
+      const jsonUrl = data.catalog_download_url || data.download_url
+        || (data.catalog_json_name
+          ? `/api/download-testcase/${encodeURIComponent(data.catalog_json_name)}`
+          : "");
+      const mdUrl = data.md_download_url
+        || (data.catalog_md_name
+          ? `/api/download-testcase/${encodeURIComponent(data.catalog_md_name)}`
+          : "");
+      const zipUrl = data.zip_download_url
+        || (data.package_zip_name
+          ? `/api/download-testcase/${encodeURIComponent(data.package_zip_name)}`
+          : "");
+
+      caseDownloadLink.href = jsonUrl || "#";
+      caseDownloadLink.textContent = "下载完整用例清单 (JSON)";
+      caseDownloadBar.hidden = !jsonUrl;
+
+      if (mdUrl) {
+        caseMdLink.href = mdUrl;
+        caseMdLink.hidden = false;
+        caseMdLink.classList.add("secondary");
+        caseMdLink.textContent = "下载可读清单 (MD)";
+      } else {
+        caseMdLink.hidden = true;
+      }
+      if (zipUrl) {
+        caseZipLink.href = zipUrl;
+        caseZipLink.hidden = false;
+        caseZipLink.classList.add("secondary");
+        caseZipLink.textContent = "下载全部产物 (ZIP)";
+      } else {
+        caseZipLink.hidden = true;
+      }
+
+      caseResultBody.innerHTML = [
+        row("完整清单", data.test_cases_path),
+        row("可读清单", data.catalog_md_path || "-"),
+        row("ZIP 包", data.package_zip_path || "-"),
+        row("用例数量", data.test_cases_count),
+        row("正向", data.happy_count),
+        row("反向", data.negative_count),
+        row("边界", data.boundary_count),
+        row("项目", data.project_name),
+        row("版本", data.version),
+        row("来源 Flow", data.flow_file_name || data.flow_file || "-"),
+        row("生成时间", data.created_at || "-"),
+        row("生成文件数", (data.generated_files || []).length),
+        row("说明", "pytest 为薄封装；请下载 JSON/MD/ZIP 查看全部用例明细"),
+      ].join("");
+    }
+    function showCaseErr(msg) {
+      caseResult.classList.add("show", "err");
+      caseResultTitle.textContent = "生成失败";
+      caseDownloadBar.hidden = true;
+      caseMdLink.hidden = true;
+      caseZipLink.hidden = true;
+      caseResultBody.innerHTML = row("错误", msg);
+    }
+
+    /* ---------- Execute tab ---------- */
+    const formRun = document.getElementById("formRun");
+    const runResult = document.getElementById("runResult");
+    const runResultTitle = document.getElementById("runResultTitle");
+    const runResultBody = document.getElementById("runResultBody");
+    const runStatus = document.getElementById("runStatus");
+    const runSubmit = document.getElementById("runSubmit");
+    const runDownloadBar = document.getElementById("runDownloadBar");
+    const runReportLink = document.getElementById("runReportLink");
+    const runLogLink = document.getElementById("runLogLink");
+    const runWarnings = document.getElementById("runWarnings");
+    const runWarnList = document.getElementById("runWarnList");
+    const testSelect = document.getElementById("test_select");
+    const testCaseFile = document.getElementById("test_case_file");
+    const caseFileMeta = document.getElementById("caseFileMeta");
+    const testDataInput = document.getElementById("test_data");
+    const dataMeta = document.getElementById("dataMeta");
+    caseFileMeta.dataset.empty = "未选择（可选）";
+    dataMeta.dataset.empty = "未选择（可选）";
+
+    bindMeta(testCaseFile, caseFileMeta);
+    bindMeta(testDataInput, dataMeta);
+    bindDrop(document.getElementById("caseFileDrop"), testCaseFile);
+    bindDrop(document.getElementById("dataDrop"), testDataInput);
+
+    async function loadTestList(preferPath) {
+      try {
+        const resp = await fetch("/api/list-tests");
+        const data = await resp.json();
+        const tests = (data && data.tests) || [];
+        testSelect.innerHTML = "";
+        if (!tests.length) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "暂无用例，请先生成或上传 .py/.zip";
+          testSelect.appendChild(opt);
+          return;
+        }
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = `请选择用例（共 ${tests.length} 个）`;
+        testSelect.appendChild(placeholder);
+        tests.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t.path;
+          opt.textContent = `[${t.group}] ${t.name}（${formatSize(t.size)}）`;
+          testSelect.appendChild(opt);
+        });
+        if (preferPath) testSelect.value = preferPath;
+      } catch (err) {
+        testSelect.innerHTML = "";
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "加载失败：" + (err.message || err);
+        testSelect.appendChild(opt);
+      }
+    }
+
+    document.getElementById("runRefreshTests").addEventListener("click", () => loadTestList());
+    document.getElementById("runReset").addEventListener("click", () => {
+      formRun.reset();
+      caseFileMeta.textContent = "未选择（可选）";
+      dataMeta.textContent = "未选择（可选）";
+      caseFileMeta.classList.remove("ready");
+      dataMeta.classList.remove("ready");
+      runResult.classList.remove("show", "ok", "err");
+      runDownloadBar.hidden = true;
+      runWarnings.hidden = true;
+      runStatus.textContent = "";
+      loadTestList();
+    });
+
+    formRun.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const hasUpload = testCaseFile.files && testCaseFile.files.length;
+      const selected = testSelect.value.trim();
+      if (!hasUpload && !selected) {
+        showRunErr("请选择已有用例，或上传 test_case_file（.py / .zip）");
+        return;
+      }
+
+      runSubmit.disabled = true;
+      runStatus.textContent = "执行中…（可能较久）";
+      runResult.classList.remove("show", "ok", "err");
+      runDownloadBar.hidden = true;
+      runWarnings.hidden = true;
+
+      const fd = new FormData();
+      if (hasUpload) {
+        fd.append("test_case_file", testCaseFile.files[0]);
+      } else {
+        fd.append("test_case_path", selected);
+      }
+      if (testDataInput.files && testDataInput.files.length) {
+        fd.append("test_data", testDataInput.files[0]);
+      }
+      const dataJson = document.getElementById("test_data_json").value.trim();
+      if (dataJson) fd.append("test_data_json", dataJson);
+      fd.append("environment", document.getElementById("environment").value);
+      fd.append("parallel", document.getElementById("parallel").value);
+      const timeout = document.getElementById("timeout").value.trim();
+      if (timeout) fd.append("timeout", timeout);
+      const baseUrl = document.getElementById("base_url").value.trim();
+      if (baseUrl) fd.append("base_url", baseUrl);
+      const fw = document.getElementById("framework").value.trim();
+      if (fw) fd.append("framework", fw);
+
+      try {
+        const resp = await fetch("/api/execute-tests", { method: "POST", body: fd });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(parseError(data, resp.status));
+        showRunOk(data);
+        runStatus.textContent = data.timed_out ? "超时结束" : "完成";
+      } catch (err) {
+        showRunErr(err.message || String(err));
+        runStatus.textContent = "失败";
+      } finally {
+        runSubmit.disabled = false;
+      }
+    });
+
+    function showRunOk(data) {
+      const failed = (data.summary && (data.summary.failed || data.summary.error)) || data.timed_out;
+      runResult.classList.add("show", failed ? "err" : "ok");
+      runResultTitle.textContent = data.timed_out
+        ? "执行超时"
+        : failed
+          ? "执行完成（存在失败）"
+          : "执行成功";
+      const reportUrl = data.report_url || "#";
+      const logUrl = data.log_url || "#";
+      runReportLink.href = reportUrl;
+      runLogLink.href = logUrl;
+      runDownloadBar.hidden = false;
+
+      const s = data.summary || {};
+      runResultBody.innerHTML = [
+        row("报告地址", reportUrl),
+        row("报告路径", data.report_path),
+        row("执行耗时", data.execution_time),
+        row("总数", s.total),
+        row("通过", s.passed),
+        row("失败", s.failed),
+        row("跳过", s.skipped),
+        row("错误", s.error),
+        row("用例耗时(s)", s.duration_seconds),
+        row("run_id", data.run_id),
+        row("框架", data.framework),
+        row("环境", data.environment),
+        row("并行", data.parallel),
+        row("exit_code", data.exit_code),
+        row("artifacts", data.artifacts_dir || "-"),
+      ].join("");
+
+      const list = data.warnings || [];
+      if (!list.length) {
+        runWarnings.hidden = true;
+        runWarnList.innerHTML = "";
+      } else {
+        runWarnings.hidden = false;
+        runWarnList.innerHTML = list.map((w) => `<li>${escapeHtml(w)}</li>`).join("");
+      }
+    }
+    function showRunErr(msg) {
+      runResult.classList.add("show", "err");
+      runResultTitle.textContent = "执行失败";
+      runDownloadBar.hidden = true;
+      runResultBody.innerHTML = row("错误", msg);
+      runWarnings.hidden = true;
+    }
+
+    // 预加载列表
+    loadFlowList();
+    loadTestList();
+  </script>
+</body>
+</html>

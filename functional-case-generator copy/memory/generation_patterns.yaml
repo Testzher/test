@@ -1,0 +1,119 @@
+patterns:
+- rule_id: feature-point-prd-heading
+  description: 功能点必须等于 PRD 模块标题（含章节编号）
+  correct_example: '##### 功能点：3.1 示例模块'
+  wrong_example: '##### 功能点：分页查看'
+  note: 禁止把步骤描述写进功能点字段
+  source: seed
+  last_verified: '2026-06-13T00:00:00'
+  verify_count: 1
+  fail_count: 0
+- rule_id: p0-single-action
+  description: P0 每条用例只验证一类核心动作的一次典型成功路径
+  correct_example: 针对列表中第一条可见记录点击编辑按钮
+  wrong_example: 批量勾选多条记录后点击删除
+  note: 批量/多选主场景归入 P1/P2
+  source: seed
+  last_verified: '2026-06-13T00:00:00'
+  verify_count: 1
+  fail_count: 0
+- rule_id: diff-expected-3ce5d53d
+  description: 用例 注册页手机号输入框正常输入_01 的expected表述需更具体可执行
+  correct_example: 1. 1. 手机号输入框可正常输入，输入的11位数字完整显示在输入框中 ---
+  wrong_example: 1. 手机号输入框可正常输入，输入的11位数字完整显示在输入框中 ---
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T11:46:46'
+  verify_count: 3
+  fail_count: 0
+- rule_id: diff-expected-83496b65
+  description: 用例 注册页手机号为空提交_02 的expected表述需更具体可执行
+  correct_example: 1. 1. 页面提示「请输入正确的手机号码」
+  wrong_example: 1. 页面提示「请输入正确的手机号码」
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T09:51:49'
+  verify_count: 1
+  fail_count: 0
+- rule_id: diff-expected-675a1b8a
+  description: 用例 注册页手机号不足11位提交_03 的expected表述需更具体可执行
+  correct_example: 1. 1. 页面提示「请输入正确的手机号码」
+  wrong_example: 1. 页面提示「请输入正确的手机号码」
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T10:57:53'
+  verify_count: 2
+  fail_count: 0
+- rule_id: diff-expected-45f11893
+  description: 用例 注册页手机号非1开头提交_04 的expected表述需更具体可执行
+  correct_example: 1. 1. 页面提示「请输入正确的手机号码」
+  wrong_example: 1. 页面提示「请输入正确的手机号码」
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T10:57:53'
+  verify_count: 2
+  fail_count: 0
+- rule_id: diff-expected-8c77150a
+  description: 用例 注册页手机号含字母提交_05 的expected表述需更具体可执行
+  correct_example: 1. 1. 页面提示「请输入正确的手机号码」
+  wrong_example: 1. 页面提示「请输入正确的手机号码」
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T09:51:49'
+  verify_count: 1
+  fail_count: 0
+- rule_id: diff-expected-f09bf0c3
+  description: 用例 注册页手机号不填提交_02 的expected表述需更具体可执行
+  correct_example: 1. 1. 页面提示「请输入正确的手机号码」 ---
+  wrong_example: 1. 页面提示「请输入正确的手机号码」 ---
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T11:46:46'
+  verify_count: 2
+  fail_count: 0
+- rule_id: diff-expected-d74a5aeb
+  description: 用例 注册页手机号输入非数字字符_05 的expected表述需更具体可执行
+  correct_example: 1. 1. 页面提示「请输入正确的手机号码」
+  wrong_example: 1. 页面提示「请输入正确的手机号码」
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T10:57:53'
+  verify_count: 1
+  fail_count: 0
+- rule_id: diff-expected-2d2487ad
+  description: 用例 注册页手机号不足11位_03 的expected表述需更具体可执行
+  correct_example: 1. 1. 页面提示「请输入正确的手机号码」 ---
+  wrong_example: 1. 页面提示「请输入正确的手机号码」 ---
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T11:46:46'
+  verify_count: 1
+  fail_count: 0
+- rule_id: diff-expected-0edb3b74
+  description: 用例 注册页手机号非1开头_04 的expected表述需更具体可执行
+  correct_example: 1. 1. 页面提示「请输入正确的手机号码」 ---
+  wrong_example: 1. 页面提示「请输入正确的手机号码」 ---
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T11:46:46'
+  verify_count: 1
+  fail_count: 0
+- rule_id: diff-expected-10775caf
+  description: 用例 注册页手机号输入字母_05 的expected表述需更具体可执行
+  correct_example: 1. 1. 页面提示「请输入正确的手机号码」 ---
+  wrong_example: 1. 页面提示「请输入正确的手机号码」 ---
+  note: 来自优化前后 diff
+  module: ''
+  source: case_diff
+  last_verified: '2026-08-08T11:46:46'
+  verify_count: 1
+  fail_count: 0

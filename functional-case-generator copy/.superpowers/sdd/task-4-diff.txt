@@ -1,0 +1,19 @@
+# 任务 4 变更清单（无 git，手工整理）
+
+## 新建：src/execution/case_to_ui_md.py
+
++ REWRITE_SYSTEM_PROMPT：ui-aitest schema（#标题 / id / base_url / ##场景说明 / ##步骤；预期→断言：；禁 Playwright API）
++ safe_case_filename(name)：/ \ : 等非法字符替换为 _
++ build_rewrite_prompt(case)：填入 FunctionalCase 字段，提示预期改写为「断言：」
++ parse_llm_ui_markdown(raw)：去除 ```markdown 代码块包裹
++ write_ui_case_file(out_dir, case_id, text)：写入 <safe_filename>.md
++ rewrite_one_case(case, chat_fn?)：chat_fn(prompt, system) → parse_llm_ui_markdown
++ rewrite_all_cases(cases, out_dir, chat_fn?)：单条失败继续，返回 {total, ok, failed, files, errors}
++ _default_chat_fn()：create_llm_adapter_for_code_generation → adapter.chat
+
+## 新建：tests/test_case_to_ui_md.py
+
++ test_safe_filename
++ test_build_rewrite_prompt_contains_steps
++ test_write_ui_case_file
++ test_parse_llm_ui_markdown_strips_fence

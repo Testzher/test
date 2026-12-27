@@ -1,0 +1,58 @@
+--- a/README.md
++++ b/README.md
+@@ -90,6 +90,47 @@
+ 
+ 合法 `.xmind` 应为 ZIP（文件头 `PK`），体积通常远大于 1KB。
+ 
++## Web 一键执行
++
++生成 XMind 后，可在同一 Web 页将本次用例改写为 ui-aitest 可执行 Markdown，并子进程跑 Playwright，打开 HTML 报告。
++
++### 前置配置
++
++1. **生成器 `.env`**：设置 `UI_AITEST_ROOT` 指向本机 `ui-aitest` 仓库根目录（也可用 `config/settings.yaml` 中 `ui_aitest.root`；环境变量优先）。
++
++```bash
++# 生成器 .env 示例
++UI_AITEST_ROOT=E:/0420/ui-aitest
++```
++
++2. **ui-aitest**：已 `pip install -r requirements.txt`，并执行 `playwright install`（或按该项目说明配置本机 Chrome）。其自身 `.env` 需配置 LLM（`LLM_API_KEY` / `LLM_MODEL` / `LLM_BASE_URL`），以及可选默认 `BASE_URL`。
++
++### LLM 分工
++
++| 阶段 | 使用哪边配置 |
++|------|----------------|
++| 功能用例 → ui-aitest Markdown（二次改写） | **生成器**侧 `LLM_*` |
++| Playwright 代码生成（codegen） | **ui-aitest**侧 `LLM_*` |
++
++两边 Key / 模型可不同；缺任一端可用 Key 时，对应阶段会失败。
++
++### Web 操作流程
++
++```bash
++python -m src.app --api --port 8000
++# 浏览器打开：http://127.0.0.1:8000/
++```
++
++1. 上传需求文档 → **生成并下载 XMind**（成功后页面会拿到 `run_id`，「执行用例」可用）。
++2. （可选）填写被测站点 **BASE_URL**；不填则回退 ui-aitest `.env` 中的 `BASE_URL`。
++3. 点击 **执行用例** → 后台 job（`rewriting` → `running` → `done` / `failed`）。
++4. 完成后通过页面链接打开报告：`/execute-reports/{job_id}/report.html`。
++
++仅生成 XMind、不点执行时，行为与原先一致。
++
+ ## 知识库说明
+ 
+ - 默认 `knowledge_base.enabled: false`，生成仅依据上传/本地需求文档。
+
+--- a/docs/superpowers/specs/2026-08-08-auto-execute-ui-cases-design.md
++++ b/docs/superpowers/specs/2026-08-08-auto-execute-ui-cases-design.md
+@@ -2,7 +2,7 @@
+ 
+ 日期：2026-08-08  
+ 项目：functional-case-generator copy（编排）+ ui-aitest（执行）  
+-状态：待用户审查书面规格
++状态：已批准并已有实现计划（已落地）
+ 
+ ## 1. 背景与目标

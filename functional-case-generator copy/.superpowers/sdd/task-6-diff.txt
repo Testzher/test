@@ -1,0 +1,16 @@
+# 任务 6 变更清单（无 git，手工整理）
+
+## 新建：src/execution/pipeline.py
+
++ run_execution_job(store, job_id, project_root, ui_aitest_root, chat_fn=, run_pytest_fn=, runs_root=, python_exe=)
++ 顺序：status=rewriting → 读 functional_cases.md → parse → rewrite_all_cases → BASE_URL 回退 ui_root/.env → status=running → pytest → done
++ runs_root 可注入（测试）；否则 load_run_markdown(project_root, run_id)
++ 改写输出：ui_root/cases/_generated/<job_id>/
++ 报告：ui_root/reports/<job_id>/report.html；report_url=/execute-reports/{job_id}/report.html
++ pytest 非 0 仍为 done；超时/异常 → failed
++ 从 stdout 解析 passed/failed（匹配不到则为 None）
+
+## 新建：tests/test_pipeline.py
+
++ test_pipeline_happy_path：tmp_path + fake_chat + fake_run_pytest
++ 断言 status=done、rewrite.ok=1、exit_code=0、report_url 后缀

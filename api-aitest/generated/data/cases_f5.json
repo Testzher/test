@@ -1,0 +1,58 @@
+{
+  "scenario_id": "F5",
+  "name": "A 取消待支付订单（纯前台可测）",
+  "flow_file": "api-flow-2.0-flows.yaml",
+  "generated_at": "2026-08-06T09:46:10",
+  "prompt": null,
+  "happy": [
+    {
+      "case_id": "F5-H01",
+      "case_type": "happy",
+      "scenario_id": "F5",
+      "name": "A 取消待支付订单（纯前台可测）",
+      "description": "**取消允许的状态：** `0` / `1` / `2` / `3`（取消后恢复库存） **断言取消后：** `orderStatus == -1`",
+      "prompt_note": null
+    }
+  ],
+  "negative": [
+    {
+      "case_id": "F5-N-s1-no_token",
+      "case_type": "negative",
+      "scenario_id": "F5",
+      "step": 1,
+      "name": "订单取消接口未登录",
+      "method": "PUT",
+      "path": "/api/v1/order/{orderNo}/cancel",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F5-N-s2-no_token",
+      "case_type": "negative",
+      "scenario_id": "F5",
+      "step": 2,
+      "name": "订单详情接口未登录",
+      "method": "GET",
+      "path": "/api/v1/order/{orderNo}",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    }
+  ],
+  "boundary": []
+}

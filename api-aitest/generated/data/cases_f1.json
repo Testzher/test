@@ -1,0 +1,2212 @@
+{
+  "scenario_id": "F1",
+  "name": "主购物流（注册 → 支付）",
+  "flow_file": "api-flow-2.0-flows.yaml",
+  "generated_at": "2026-08-06T09:46:10",
+  "prompt": null,
+  "happy": [
+    {
+      "case_id": "F1-H01",
+      "case_type": "happy",
+      "scenario_id": "F1",
+      "name": "主购物流（注册 → 支付）",
+      "description": "同 **P0.1 / P0.2**。",
+      "prompt_note": null
+    }
+  ],
+  "negative": [
+    {
+      "case_id": "F1-N-s1-missing_loginName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 1,
+      "name": "用户注册缺失loginName",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "password": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s1-missing_password",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 1,
+      "name": "用户注册缺失password",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s1-empty_loginName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 1,
+      "name": "用户注册loginName为空",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "",
+        "password": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s1-empty_password",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 1,
+      "name": "用户注册password为空",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "password": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s2-missing_loginName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 2,
+      "name": "登录接口缺失loginName",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s2-missing_passwordMd5",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 2,
+      "name": "登录接口缺失passwordMd5",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s2-empty_loginName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 2,
+      "name": "登录接口loginName为空",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s2-empty_passwordMd5",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 2,
+      "name": "登录接口passwordMd5为空",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "passwordMd5": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s4-no_token",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 4,
+      "name": "商品详情接口未登录",
+      "method": "GET",
+      "path": "/api/v1/goods/detail/{goodsId}",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F1-N-s5-no_token",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口未登录",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F1-N-s5-missing_goodsCount",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口缺失goodsCount",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s5-missing_goodsId",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口缺失goodsId",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s5-empty_goodsCount",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsCount为空",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": "",
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s5-wrongtype_goodsCount",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsCount类型错误",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": "abc",
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s5-empty_goodsId",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsId为空",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s5-wrongtype_goodsId",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsId类型错误",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": "abc"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s6-no_token",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 6,
+      "name": "购物车列表(网页移动端不分页)未登录",
+      "method": "GET",
+      "path": "/api/v1/shop-cart",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-no_token",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址未登录",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-missing_cityName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址缺失cityName",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-missing_defaultFlag",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址缺失defaultFlag",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-missing_detailAddress",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址缺失detailAddress",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-missing_provinceName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址缺失provinceName",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-missing_regionName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址缺失regionName",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-missing_userName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址缺失userName",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-missing_userPhone",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址缺失userPhone",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-empty_cityName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址cityName为空",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-empty_defaultFlag",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址defaultFlag为空",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-wrongtype_defaultFlag",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址defaultFlag类型错误",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "abc",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-empty_detailAddress",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址detailAddress为空",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-empty_provinceName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址provinceName为空",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-empty_regionName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址regionName为空",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-empty_userName",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址userName为空",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s7-empty_userPhone",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址userPhone为空",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s8-no_token",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 8,
+      "name": "我的收货地址列表未登录",
+      "method": "GET",
+      "path": "/api/v1/address",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F1-N-s9-no_token",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 9,
+      "name": "根据购物项id数组查询购物项明细未登录",
+      "method": "GET",
+      "path": "/api/v1/shop-cart/settle",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": {
+        "cartItemIds": "1"
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F1-N-s9-missing_cartItemIds",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 9,
+      "name": "根据购物项id数组查询购物项明细缺失cartItemIds",
+      "method": "GET",
+      "path": "/api/v1/shop-cart/settle",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s9-empty_cartItemIds",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 9,
+      "name": "根据购物项id数组查询购物项明细cartItemIds为空",
+      "method": "GET",
+      "path": "/api/v1/shop-cart/settle",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "cartItemIds": ""
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s10-no_token",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口未登录",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": {
+        "addressId": 1,
+        "cartItemIds": "1"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F1-N-s10-missing_addressId",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口缺失addressId",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemIds": "1"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s10-missing_cartItemIds",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口缺失cartItemIds",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "addressId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s10-empty_addressId",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口addressId为空",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "addressId": "",
+        "cartItemIds": "1"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s10-wrongtype_addressId",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口addressId类型错误",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "addressId": "abc",
+        "cartItemIds": "1"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s10-empty_cartItemIds",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口cartItemIds为空",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "addressId": 1,
+        "cartItemIds": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s11-no_token",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 11,
+      "name": "订单详情接口未登录",
+      "method": "GET",
+      "path": "/api/v1/order/{orderNo}",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F1-N-s12-missing_orderNo",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）缺失orderNo",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "payType": 1
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s12-missing_payType",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）缺失payType",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "orderNo": "1"
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s12-empty_orderNo",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）orderNo为空",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "orderNo": "",
+        "payType": 1
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s12-empty_payType",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）payType为空",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "orderNo": "1",
+        "payType": ""
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s12-wrongtype_payType",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）payType类型错误",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "orderNo": "1",
+        "payType": "abc"
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-N-s13-no_token",
+      "case_type": "negative",
+      "scenario_id": "F1",
+      "step": 13,
+      "name": "订单详情接口未登录",
+      "method": "GET",
+      "path": "/api/v1/order/{orderNo}",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    }
+  ],
+  "boundary": [
+    {
+      "case_id": "F1-B-s1-loginName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 1,
+      "name": "用户注册loginName超长",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "password": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s1-password_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 1,
+      "name": "用户注册password超长",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s2-loginName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 2,
+      "name": "登录接口loginName超长",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s2-passwordMd5_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 2,
+      "name": "登录接口passwordMd5超长",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "passwordMd5": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s5-goodsCount_zero",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsCount=0",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 0,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s5-goodsCount_one",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsCount=1",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s5-goodsCount_huge",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsCount=99999",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 99999,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s5-goodsCount_negative",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsCount=-1",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": -1,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s5-goodsId_zero",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsId=0",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 0
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s5-goodsId_one",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsId=1",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s5-goodsId_huge",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsId=99999",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 99999
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s5-goodsId_negative",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 5,
+      "name": "添加商品到购物车接口goodsId=-1",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": -1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-cityName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址cityName超长",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-defaultFlag_zero",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址defaultFlag=0",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": 0,
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-defaultFlag_one",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址defaultFlag=1",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": 1,
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-defaultFlag_huge",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址defaultFlag=99999",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": 99999,
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-defaultFlag_negative",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址defaultFlag=-1",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": -1,
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-detailAddress_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址detailAddress超长",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-provinceName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址provinceName超长",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-regionName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址regionName超长",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "userName": "兜底收件人",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-userName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址userName超长",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "userPhone": "13800138000"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s7-userPhone_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 7,
+      "name": "添加地址userPhone超长",
+      "method": "POST",
+      "path": "/api/v1/address",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cityName": "杭州市",
+        "defaultFlag": "1",
+        "detailAddress": "西湖区文三路场景化兜底地址101",
+        "provinceName": "浙江省",
+        "regionName": "西湖区",
+        "userName": "兜底收件人",
+        "userPhone": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s9-cartItemIds_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 9,
+      "name": "根据购物项id数组查询购物项明细cartItemIds超长",
+      "method": "GET",
+      "path": "/api/v1/shop-cart/settle",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "cartItemIds": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s10-addressId_zero",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口addressId=0",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "addressId": 0,
+        "cartItemIds": "1"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s10-addressId_one",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口addressId=1",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "addressId": 1,
+        "cartItemIds": "1"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s10-addressId_huge",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口addressId=99999",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "addressId": 99999,
+        "cartItemIds": "1"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s10-addressId_negative",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口addressId=-1",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "addressId": -1,
+        "cartItemIds": "1"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s10-cartItemIds_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 10,
+      "name": "生成订单接口cartItemIds超长",
+      "method": "POST",
+      "path": "/api/v1/saveOrder",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "addressId": 1,
+        "cartItemIds": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s12-orderNo_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）orderNo超长",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "orderNo": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "payType": 1
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s12-payType_zero",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）payType=0",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "orderNo": "1",
+        "payType": 0
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s12-payType_one",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）payType=1",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "orderNo": "1",
+        "payType": 1
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s12-payType_huge",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）payType=99999",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "orderNo": "1",
+        "payType": 99999
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F1-B-s12-payType_negative",
+      "case_type": "boundary",
+      "scenario_id": "F1",
+      "step": 12,
+      "name": "模拟支付成功回调接口（Mock）payType=-1",
+      "method": "GET",
+      "path": "/api/v1/paySuccess",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": null,
+      "params": {
+        "orderNo": "1",
+        "payType": -1
+      },
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    }
+  ]
+}

@@ -1,0 +1,664 @@
+{
+  "scenario_id": "F6",
+  "name": "个人中心",
+  "flow_file": "api-flow-2.0-flows.yaml",
+  "generated_at": "2026-08-06T09:46:10",
+  "prompt": null,
+  "happy": [
+    {
+      "case_id": "F6-H01",
+      "case_type": "happy",
+      "scenario_id": "F6",
+      "name": "个人中心",
+      "description": "前置：**P0**（部分步骤会换密后重登）。",
+      "prompt_note": null
+    }
+  ],
+  "negative": [
+    {
+      "case_id": "F6-N-s1-no_token",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 1,
+      "name": "获取用户信息未登录",
+      "method": "GET",
+      "path": "/api/v1/user/info",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F6-N-s2-no_token",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息未登录",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": {
+        "introduceSign": "场景化自动化签名",
+        "nickName": "场景化测试用户",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F6-N-s2-missing_introduceSign",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息缺失introduceSign",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "nickName": "场景化测试用户",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s2-missing_nickName",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息缺失nickName",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "introduceSign": "场景化自动化签名",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s2-missing_passwordMd5",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息缺失passwordMd5",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "introduceSign": "场景化自动化签名",
+        "nickName": "场景化测试用户"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s2-empty_introduceSign",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息introduceSign为空",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "introduceSign": "",
+        "nickName": "场景化测试用户",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s2-empty_nickName",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息nickName为空",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "introduceSign": "场景化自动化签名",
+        "nickName": "",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s2-empty_passwordMd5",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息passwordMd5为空",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "introduceSign": "场景化自动化签名",
+        "nickName": "场景化测试用户",
+        "passwordMd5": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s3-no_token",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 3,
+      "name": "获取用户信息未登录",
+      "method": "GET",
+      "path": "/api/v1/user/info",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F6-N-s4-no_token",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 4,
+      "name": "修改用户密码未登录",
+      "method": "PUT",
+      "path": "/api/v1/user/password",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": {
+        "newPassword": "c33367701511b4f6020ec61ded352059",
+        "originalPassword": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F6-N-s4-missing_newPassword",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 4,
+      "name": "修改用户密码缺失newPassword",
+      "method": "PUT",
+      "path": "/api/v1/user/password",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "originalPassword": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s4-missing_originalPassword",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 4,
+      "name": "修改用户密码缺失originalPassword",
+      "method": "PUT",
+      "path": "/api/v1/user/password",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "newPassword": "c33367701511b4f6020ec61ded352059"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s4-empty_newPassword",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 4,
+      "name": "修改用户密码newPassword为空",
+      "method": "PUT",
+      "path": "/api/v1/user/password",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "newPassword": "",
+        "originalPassword": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s4-empty_originalPassword",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 4,
+      "name": "修改用户密码originalPassword为空",
+      "method": "PUT",
+      "path": "/api/v1/user/password",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "newPassword": "c33367701511b4f6020ec61ded352059",
+        "originalPassword": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s5-missing_loginName",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 5,
+      "name": "登录接口缺失loginName",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s5-missing_passwordMd5",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 5,
+      "name": "登录接口缺失passwordMd5",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s5-empty_loginName",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 5,
+      "name": "登录接口loginName为空",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s5-empty_passwordMd5",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 5,
+      "name": "登录接口passwordMd5为空",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "passwordMd5": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-N-s6-no_token",
+      "case_type": "negative",
+      "scenario_id": "F6",
+      "step": 6,
+      "name": "登出接口未登录",
+      "method": "POST",
+      "path": "/api/v1/user/logout",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    }
+  ],
+  "boundary": [
+    {
+      "case_id": "F6-B-s2-introduceSign_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息introduceSign超长",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "introduceSign": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "nickName": "场景化测试用户",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-B-s2-nickName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息nickName超长",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "introduceSign": "场景化自动化签名",
+        "nickName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-B-s2-passwordMd5_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F6",
+      "step": 2,
+      "name": "修改用户信息passwordMd5超长",
+      "method": "PUT",
+      "path": "/api/v1/user/info",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "introduceSign": "场景化自动化签名",
+        "nickName": "场景化测试用户",
+        "passwordMd5": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-B-s4-newPassword_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F6",
+      "step": 4,
+      "name": "修改用户密码newPassword超长",
+      "method": "PUT",
+      "path": "/api/v1/user/password",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "newPassword": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "originalPassword": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-B-s4-originalPassword_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F6",
+      "step": 4,
+      "name": "修改用户密码originalPassword超长",
+      "method": "PUT",
+      "path": "/api/v1/user/password",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "newPassword": "c33367701511b4f6020ec61ded352059",
+        "originalPassword": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-B-s5-loginName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F6",
+      "step": 5,
+      "name": "登录接口loginName超长",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F6-B-s5-passwordMd5_too_long",
+      "case_type": "boundary",
+      "scenario_id": "F6",
+      "step": 5,
+      "name": "登录接口passwordMd5超长",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "passwordMd5": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    }
+  ]
+}

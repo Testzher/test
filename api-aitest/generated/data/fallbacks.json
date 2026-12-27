@@ -1,0 +1,21 @@
+{
+  "password": "123456",
+  "new_password": "654321",
+  "goods_count": 1,
+  "pay_type": 1,
+  "keyword": "手机",
+  "nick_name": "场景化测试用户",
+  "introduce_sign": "场景化自动化签名",
+  "address": {
+    "cityName": "杭州市",
+    "defaultFlag": "1",
+    "detailAddress": "西湖区文三路场景化兜底地址101",
+    "provinceName": "浙江省",
+    "regionName": "西湖区",
+    "userName": "兜底收件人",
+    "userPhone": "13800138000"
+  },
+  "address_update": {
+    "detailAddress": "西湖区文三路场景化修改后地址202"
+  }
+}

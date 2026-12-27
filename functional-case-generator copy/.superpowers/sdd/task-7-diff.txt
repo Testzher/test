@@ -1,0 +1,22 @@
+# task-7 diff summary（无 git 可用，手写变更清单）
+
+## 修改：config/settings.yaml、config/settings.example.yaml
++ ui_aitest:
++   root: ""
++   python_exe: "python"
++   timeout_sec: 3600
+
+## 修改：.env.example
++ # UI_AITEST_ROOT=E:/0420/ui-aitest
+
+## 修改：src/api/main.py
++ import re / threading；JobStore / run_execution_job / save_run / load_run_markdown
++ _JOB_STORE 单例；_resolve_ui_aitest_root / _require_ui_aitest_root / _validate_job_id
++ generate_test_cases_api：save_run + headers X-Run-Id、Access-Control-Expose-Headers
++ POST /execute-test-cases/（Form run_id, base_url）→ 后台线程 run_execution_job → {job_id}
++ GET /execute-test-cases/{job_id}
++ GET /execute-reports/{job_id}/report.html
+
+## 冒烟
+python -c "from src.api.main import app; print('ok', app.title)"
+→ ok 功能测试用例生成器

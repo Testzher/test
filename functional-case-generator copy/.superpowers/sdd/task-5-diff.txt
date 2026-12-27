@@ -1,0 +1,21 @@
+# 任务 5 变更清单（无 git，手工整理）
+
+## 新建：src/execution/job_store.py
+
++ JobStore：threading.Lock + 内存 dict
++ create(run_id, base_url) → job_id；初始 status=pending，rewrite/execution 对齐规格 JSON
++ get(job_id) / update(job_id, **fields)；rewrite/execution 支持 dict 合并
++ report_url 默认 /execute-reports/{job_id}/report.html
+
+## 新建：src/execution/ui_aitest_runner.py
+
++ build_pytest_command：python -m pytest tests/test_ui_cases.py -v -s --html <report> --self-contained-html
++ build_subprocess_env：注入 BASE_URL、CASES_DIR、RUN_MODE=generate
++ run_pytest：校验 ui_aitest_root 与 test_ui_cases.py；mkdir 报告目录；subprocess.run(timeout 可配)
++ default_timeout_sec：settings.ui_aitest.timeout_sec，默认 3600
+
+## 新建：tests/test_job_store.py、tests/test_ui_aitest_runner.py
+
++ test_job_lifecycle / test_create_initial_fields
++ test_build_pytest_command / test_build_subprocess_env_sets_cases_dir
++ test_run_pytest_validates_root / test_run_pytest_invokes_subprocess（mock subprocess.run）

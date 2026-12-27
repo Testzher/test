@@ -1,0 +1,325 @@
+{
+  "scenario_id": "P0",
+  "name": "公共前置（注册 + 登录）",
+  "flow_file": "api-flow-2.0-flows.yaml",
+  "generated_at": "2026-08-06T09:46:10",
+  "prompt": null,
+  "happy": [
+    {
+      "case_id": "P0-H01",
+      "case_type": "happy",
+      "scenario_id": "P0",
+      "name": "公共前置（注册 + 登录）",
+      "description": "多数场景复用本前置；下文记为「← P0」。",
+      "prompt_note": null
+    }
+  ],
+  "negative": [
+    {
+      "case_id": "P0-N-s1-missing_loginName",
+      "case_type": "negative",
+      "scenario_id": "P0",
+      "step": 1,
+      "name": "用户注册缺失loginName",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "password": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-N-s1-missing_password",
+      "case_type": "negative",
+      "scenario_id": "P0",
+      "step": 1,
+      "name": "用户注册缺失password",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-N-s1-empty_loginName",
+      "case_type": "negative",
+      "scenario_id": "P0",
+      "step": 1,
+      "name": "用户注册loginName为空",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "",
+        "password": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-N-s1-empty_password",
+      "case_type": "negative",
+      "scenario_id": "P0",
+      "step": 1,
+      "name": "用户注册password为空",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "password": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-N-s2-missing_loginName",
+      "case_type": "negative",
+      "scenario_id": "P0",
+      "step": 2,
+      "name": "登录接口缺失loginName",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-N-s2-missing_passwordMd5",
+      "case_type": "negative",
+      "scenario_id": "P0",
+      "step": 2,
+      "name": "登录接口缺失passwordMd5",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-N-s2-empty_loginName",
+      "case_type": "negative",
+      "scenario_id": "P0",
+      "step": 2,
+      "name": "登录接口loginName为空",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-N-s2-empty_passwordMd5",
+      "case_type": "negative",
+      "scenario_id": "P0",
+      "step": 2,
+      "name": "登录接口passwordMd5为空",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "passwordMd5": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    }
+  ],
+  "boundary": [
+    {
+      "case_id": "P0-B-s1-loginName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "P0",
+      "step": 1,
+      "name": "用户注册loginName超长",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "password": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-B-s1-password_too_long",
+      "case_type": "boundary",
+      "scenario_id": "P0",
+      "step": 1,
+      "name": "用户注册password超长",
+      "method": "POST",
+      "path": "/api/v1/user/register",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-B-s2-loginName_too_long",
+      "case_type": "boundary",
+      "scenario_id": "P0",
+      "step": 2,
+      "name": "登录接口loginName超长",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "passwordMd5": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "P0-B-s2-passwordMd5_too_long",
+      "case_type": "boundary",
+      "scenario_id": "P0",
+      "step": 2,
+      "name": "登录接口passwordMd5超长",
+      "method": "POST",
+      "path": "/api/v1/user/login",
+      "need_auth": false,
+      "clear_auth": false,
+      "json": {
+        "loginName": "13885980770",
+        "passwordMd5": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    }
+  ]
+}

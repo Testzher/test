@@ -1,0 +1,28 @@
+patterns:
+- pattern_id: lifecycle-default
+  pattern_name: 默认生命周期
+  description: 新建→编辑→查询或搜索→状态类操作→删除；删除类步骤与用例置尾
+  steps:
+  - 新建
+  - 编辑
+  - 查询或搜索
+  - 状态类操作
+  - 删除
+  source: seed
+  last_verified: '2026-06-13T00:00:00'
+  verify_count: 1
+  fail_count: 0
+- pattern_id: lifecycle-violation-reminder
+  pattern_name: 生命周期顺序（反例提醒）
+  description: quality_report 检测到 lifecycle_order_violations
+  steps:
+  - 新建
+  - 编辑
+  - 查询或搜索
+  - 状态类操作
+  - 删除
+  module: ''
+  source: quality_report:docs/example_test_cases.md
+  last_verified: '2026-06-13T16:58:34'
+  verify_count: 1
+  fail_count: 0

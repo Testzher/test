@@ -1,0 +1,840 @@
+project: 新蜂商城接口文档
+version: '2.0'
+generated_at: '2026-08-06T09:43:31'
+prompt: ''
+scenarios:
+- scenario_id: P0
+  name: 公共前置（注册 + 登录）
+  description: 多数场景复用本前置；下文记为「← P0」。
+  preconditions:
+  - BASE_URL 可达
+  tags:
+  - generated
+  steps:
+  - step: 1
+    name: 用户注册
+    method: POST
+    path: /api/v1/user/register
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      body:
+        loginName:
+          source: derived
+          from: unique_mobile
+          transform: unique_mobile
+        password:
+          source: derived
+          from: plaintext_password
+          transform: md5
+  - step: 2
+    name: 登录接口
+    method: POST
+    path: /api/v1/user/login
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    - type: field_length
+      path: data
+      expected: 32
+    fallback: null
+    request:
+      body:
+        loginName:
+          source: derived
+          from: unique_mobile
+          transform: unique_mobile
+        passwordMd5:
+          source: derived
+          from: plaintext_password
+          transform: md5
+    extracts:
+    - name: token
+      from: response.data
+      transform: str
+  dependencies:
+  - param: token
+    producer_step: 2
+    producer_path: response.data
+    consumers: []
+- scenario_id: F1
+  name: 主购物流（注册 → 支付）
+  description: 同 **P0.1 / P0.2**。
+  preconditions:
+  - BASE_URL 可达
+  - 需有效 token（登录态）
+  tags:
+  - generated
+  steps:
+  - step: 1
+    name: 用户注册
+    method: POST
+    path: /api/v1/user/register
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      body:
+        loginName:
+          source: derived
+          from: unique_mobile
+          transform: unique_mobile
+        password:
+          source: derived
+          from: plaintext_password
+          transform: md5
+  - step: 2
+    name: 登录接口
+    method: POST
+    path: /api/v1/user/login
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    - type: field_length
+      path: data
+      expected: 32
+    fallback: null
+    request:
+      body:
+        loginName:
+          source: derived
+          from: unique_mobile
+          transform: unique_mobile
+        passwordMd5:
+          source: derived
+          from: plaintext_password
+          transform: md5
+    extracts:
+    - name: token
+      from: response.data
+      transform: str
+  - step: 3
+    name: 获取单条轮播图信息
+    method: GET
+    path: /manage-api/v1/carousels/{id}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        id:
+          source: static
+          value: <id>
+    extracts:
+    - name: goodsId
+      from: index.goodsId
+      transform: int
+  - step: 4
+    name: 商品详情接口
+    method: GET
+    path: /api/v1/goods/detail/{goodsId}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        goodsId:
+          source: dynamic
+          from: goodsId
+    extracts:
+    - name: sellingPrice
+      from: response.data.sellingPrice
+    - name: stockNum
+      from: response.data.stockNum
+      transform: int
+  - step: 5
+    name: 添加商品到购物车接口
+    method: POST
+    path: /api/v1/shop-cart
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      body:
+        goodsCount:
+          source: fallback
+          fallback_ref: fallbacks.goods_count
+        goodsId:
+          source: dynamic
+          from: goodsId
+  - step: 6
+    name: 获取单条轮播图信息
+    method: GET
+    path: /manage-api/v1/carousels/{id}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        id:
+          source: static
+          value: <id>
+    extracts:
+    - name: cartItemId
+      from: cart.match.cartItemId
+      transform: int
+  - step: 7
+    name: 添加地址
+    method: POST
+    path: /api/v1/address
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      body:
+        cityName:
+          source: fallback
+          fallback_ref: fallbacks.address.cityName
+        defaultFlag:
+          source: fallback
+          fallback_ref: fallbacks.address.defaultFlag
+        detailAddress:
+          source: fallback
+          fallback_ref: fallbacks.address.detailAddress
+        provinceName:
+          source: fallback
+          fallback_ref: fallbacks.address.provinceName
+        regionName:
+          source: fallback
+          fallback_ref: fallbacks.address.regionName
+        userName:
+          source: fallback
+          fallback_ref: fallbacks.address.userName
+        userPhone:
+          source: fallback
+          fallback_ref: fallbacks.address.userPhone
+  - step: 8
+    name: 获取单条轮播图信息
+    method: GET
+    path: /manage-api/v1/carousels/{id}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        id:
+          source: static
+          value: <id>
+    extracts:
+    - name: addressId
+      from: address.match.addressId
+      transform: int
+  - step: 9
+    name: 根据购物项id数组查询购物项明细
+    method: GET
+    path: /api/v1/shop-cart/settle
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      query:
+        cartItemIds:
+          source: dynamic
+          from: cartItemId
+  - step: 10
+    name: 生成订单接口
+    method: POST
+    path: /api/v1/saveOrder
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      body:
+        addressId:
+          source: dynamic
+          from: addressId
+        cartItemIds:
+          source: dynamic
+          from: cartItemId
+    extracts:
+    - name: orderNo
+      from: response.data
+      transform: str
+  - step: 11
+    name: 订单详情接口
+    method: GET
+    path: /api/v1/order/{orderNo}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        orderNo:
+          source: dynamic
+          from: orderNo
+  - step: 12
+    name: 获取单条轮播图信息
+    method: GET
+    path: /manage-api/v1/carousels/{id}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        id:
+          source: static
+          value: <id>
+      query:
+        orderNo:
+          source: dynamic
+          from: orderNo
+        payType:
+          source: fallback
+          fallback_ref: fallbacks.pay_type
+  - step: 13
+    name: 订单详情接口
+    method: GET
+    path: /api/v1/order/{orderNo}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        orderNo:
+          source: dynamic
+          from: orderNo
+  dependencies:
+  - param: token
+    producer_step: 2
+    producer_path: response.data
+    consumers: []
+  - param: goodsId
+    producer_step: 3
+    producer_path: index.goodsId
+    consumers:
+    - 4
+    - 5
+  - param: sellingPrice
+    producer_step: 4
+    producer_path: response.data.sellingPrice
+    consumers: []
+  - param: stockNum
+    producer_step: 4
+    producer_path: response.data.stockNum
+    consumers: []
+  - param: cartItemId
+    producer_step: 6
+    producer_path: cart.match.cartItemId
+    consumers:
+    - 9
+    - 10
+  - param: addressId
+    producer_step: 8
+    producer_path: address.match.addressId
+    consumers:
+    - 10
+  - param: orderNo
+    producer_step: 10
+    producer_path: response.data
+    consumers:
+    - 11
+    - 12
+    - 13
+- scenario_id: F2
+  name: 浏览 / 分类 / 搜索找货
+  description: 目标：验证无需下单即可完成的「找货」链路，并产出可复用的 `goodsId`。
+  preconditions:
+  - BASE_URL 可达
+  - '已具备前置场景: P0'
+  tags:
+  - generated
+  steps:
+  - step: 1
+    name: 获取单条轮播图信息
+    method: GET
+    path: /manage-api/v1/carousels/{id}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        id:
+          source: static
+          value: <id>
+  - step: 3
+    name: 商品详情接口
+    method: GET
+    path: /api/v1/goods/detail/{goodsId}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        goodsId:
+          source: static
+          value: <goodsId>
+  dependencies:
+  - param: token
+    producer_step: 0
+    producer_path: response.data
+    consumers:
+    - 1
+    - 3
+    note: 由 includes P0 / 外部登录产出
+  includes:
+  - P0
+- scenario_id: F3
+  name: 购物车维护
+  description: 前置：**P0** + 至少一个可售 `goodsId`（来自 F1 Step 3～4 或 F2）。
+  preconditions:
+  - BASE_URL 可达
+  - 需有效 token（登录态）
+  tags:
+  - generated
+  steps:
+  - step: 1
+    name: 添加商品到购物车接口
+    method: POST
+    path: /api/v1/shop-cart
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      body:
+        goodsCount:
+          source: fallback
+          fallback_ref: fallbacks.goods_count
+        goodsId:
+          source: static
+          value: <goodsId>
+  - step: 2
+    name: 获取单条轮播图信息
+    method: GET
+    path: /manage-api/v1/carousels/{id}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        id:
+          source: static
+          value: <id>
+  - step: 3
+    name: 批量修改销售状态
+    method: PUT
+    path: /manage-api/v1/goods/status/{sellStatus}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        sellStatus:
+          source: static
+          value: <sellStatus>
+      body:
+        ids:
+          source: static
+          value: <ids>
+  - step: 4
+    name: 删除购物项
+    method: DELETE
+    path: /api/v1/shop-cart/{newBeeMallShoppingCartItemId}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        newBeeMallShoppingCartItemId:
+          source: static
+          value: <newBeeMallShoppingCartItemId>
+  dependencies:
+  - param: token
+    producer_step: 0
+    producer_path: response.data
+    consumers:
+    - 1
+    - 2
+    - 3
+    - 4
+    note: 由 includes P0 / 外部登录产出
+- scenario_id: F4
+  name: 地址 CRUD
+  description: 前置：**P0**。
+  preconditions:
+  - BASE_URL 可达
+  - 需有效 token（登录态）
+  tags:
+  - generated
+  steps:
+  - step: 1
+    name: 添加地址
+    method: POST
+    path: /api/v1/address
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      body:
+        cityName:
+          source: fallback
+          fallback_ref: fallbacks.address.cityName
+        defaultFlag:
+          source: fallback
+          fallback_ref: fallbacks.address.defaultFlag
+        detailAddress:
+          source: fallback
+          fallback_ref: fallbacks.address.detailAddress
+        provinceName:
+          source: fallback
+          fallback_ref: fallbacks.address.provinceName
+        regionName:
+          source: fallback
+          fallback_ref: fallbacks.address.regionName
+        userName:
+          source: fallback
+          fallback_ref: fallbacks.address.userName
+        userPhone:
+          source: fallback
+          fallback_ref: fallbacks.address.userPhone
+    extracts:
+    - name: addressId
+      from: address.match.addressId
+      transform: int
+  - step: 2
+    name: 获取单条轮播图信息
+    method: GET
+    path: /manage-api/v1/carousels/{id}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        id:
+          source: static
+          value: <id>
+  - step: 3
+    name: 获取默认收货地址
+    method: GET
+    path: /api/v1/address/default
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+  - step: 4
+    name: 获取默认收货地址
+    method: GET
+    path: /api/v1/address/default
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+  - step: 5
+    name: 批量修改销售状态
+    method: PUT
+    path: /manage-api/v1/goods/status/{sellStatus}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        sellStatus:
+          source: static
+          value: <sellStatus>
+      body:
+        ids:
+          source: static
+          value: <ids>
+  - step: 6
+    name: 删除收货地址
+    method: DELETE
+    path: /api/v1/address/{addressId}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        addressId:
+          source: dynamic
+          from: addressId
+  dependencies:
+  - param: token
+    producer_step: 0
+    producer_path: response.data
+    consumers:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    note: 由 includes P0 / 外部登录产出
+  - param: addressId
+    producer_step: 1
+    producer_path: address.match.addressId
+    consumers:
+    - 6
+- scenario_id: F5
+  name: A 取消待支付订单（纯前台可测）
+  description: '**取消允许的状态：** `0` / `1` / `2` / `3`（取消后恢复库存） **断言取消后：** `orderStatus == -1`'
+  preconditions:
+  - BASE_URL 可达
+  - 需有效 token（登录态）
+  tags:
+  - generated
+  steps:
+  - step: 1
+    name: 订单取消接口
+    method: PUT
+    path: /api/v1/order/{orderNo}/cancel
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        orderNo:
+          source: static
+          value: <orderNo>
+  - step: 2
+    name: 订单详情接口
+    method: GET
+    path: /api/v1/order/{orderNo}
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      path_params:
+        orderNo:
+          source: static
+          value: <orderNo>
+  dependencies:
+  - param: token
+    producer_step: 0
+    producer_path: response.data
+    consumers:
+    - 1
+    - 2
+    note: 由 includes P0 / 外部登录产出
+- scenario_id: F6
+  name: 个人中心
+  description: 前置：**P0**（部分步骤会换密后重登）。
+  preconditions:
+  - BASE_URL 可达
+  - '已具备前置场景: P0'
+  tags:
+  - generated
+  steps:
+  - step: 1
+    name: 获取用户信息
+    method: GET
+    path: /api/v1/user/info
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+  - step: 2
+    name: 修改用户信息
+    method: PUT
+    path: /api/v1/user/info
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      body:
+        introduceSign:
+          source: fallback
+          fallback_ref: fallbacks.introduce_sign
+        nickName:
+          source: fallback
+          fallback_ref: fallbacks.nick_name
+        passwordMd5:
+          source: derived
+          from: plaintext_password
+          transform: md5
+  - step: 3
+    name: 获取用户信息
+    method: GET
+    path: /api/v1/user/info
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+  - step: 4
+    name: 修改用户密码
+    method: PUT
+    path: /api/v1/user/password
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+    request:
+      body:
+        newPassword:
+          source: derived
+          from: new_password
+          transform: md5
+        originalPassword:
+          source: derived
+          from: plaintext_password
+          transform: md5
+  - step: 5
+    name: 登录接口
+    method: POST
+    path: /api/v1/user/login
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    - type: field_length
+      path: data
+      expected: 32
+    fallback: null
+    request:
+      body:
+        loginName:
+          source: derived
+          from: unique_mobile
+          transform: unique_mobile
+        passwordMd5:
+          source: derived
+          from: plaintext_password
+          transform: md5
+    extracts:
+    - name: token
+      from: response.data
+      transform: str
+  - step: 6
+    name: 登出接口
+    method: POST
+    path: /api/v1/user/logout
+    auth: true
+    assertions:
+    - type: status_code
+      expected: 200
+    - type: result_code
+      expected: 2000
+    fallback: null
+  dependencies:
+  - param: token
+    producer_step: 5
+    producer_path: response.data
+    consumers: []
+  includes:
+  - P0

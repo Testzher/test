@@ -1,0 +1,819 @@
+{
+  "scenario_id": "F3",
+  "name": "购物车维护",
+  "flow_file": "api-flow-2.0-flows.yaml",
+  "generated_at": "2026-08-06T09:46:10",
+  "prompt": null,
+  "happy": [
+    {
+      "case_id": "F3-H01",
+      "case_type": "happy",
+      "scenario_id": "F3",
+      "name": "购物车维护",
+      "description": "前置：**P0** + 至少一个可售 `goodsId`（来自 F1 Step 3～4 或 F2）。",
+      "prompt_note": null
+    }
+  ],
+  "negative": [
+    {
+      "case_id": "F3-N-s1-no_token",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口未登录",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F3-N-s1-missing_goodsCount",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口缺失goodsCount",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s1-missing_goodsId",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口缺失goodsId",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s1-empty_goodsCount",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsCount为空",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": "",
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s1-wrongtype_goodsCount",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsCount类型错误",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": "abc",
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s1-empty_goodsId",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsId为空",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s1-wrongtype_goodsId",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsId类型错误",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": "abc"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s2-no_token",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 2,
+      "name": "购物车列表(网页移动端不分页)未登录",
+      "method": "GET",
+      "path": "/api/v1/shop-cart",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F3-N-s3-no_token",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据未登录",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": {
+        "cartItemId": 1,
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    },
+    {
+      "case_id": "F3-N-s3-missing_cartItemId",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据缺失cartItemId",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s3-missing_goodsCount",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据缺失goodsCount",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s3-empty_cartItemId",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据cartItemId为空",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": "",
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s3-wrongtype_cartItemId",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据cartItemId类型错误",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": "abc",
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s3-empty_goodsCount",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据goodsCount为空",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 1,
+        "goodsCount": ""
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        2000,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s3-wrongtype_goodsCount",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据goodsCount类型错误",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 1,
+        "goodsCount": "abc"
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-N-s4-no_token",
+      "case_type": "negative",
+      "scenario_id": "F3",
+      "step": 4,
+      "name": "删除购物项未登录",
+      "method": "DELETE",
+      "path": "/api/v1/shop-cart/{newBeeMallShoppingCartItemId}",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    }
+  ],
+  "boundary": [
+    {
+      "case_id": "F3-B-s1-goodsCount_zero",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsCount=0",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 0,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s1-goodsCount_one",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsCount=1",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s1-goodsCount_huge",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsCount=99999",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 99999,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s1-goodsCount_negative",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsCount=-1",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": -1,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s1-goodsId_zero",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsId=0",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 0
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s1-goodsId_one",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsId=1",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s1-goodsId_huge",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsId=99999",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": 99999
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s1-goodsId_negative",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 1,
+      "name": "添加商品到购物车接口goodsId=-1",
+      "method": "POST",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "goodsCount": 1,
+        "goodsId": -1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s3-cartItemId_zero",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据cartItemId=0",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 0,
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s3-cartItemId_one",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据cartItemId=1",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 1,
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s3-cartItemId_huge",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据cartItemId=99999",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 99999,
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s3-cartItemId_negative",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据cartItemId=-1",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": -1,
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s3-goodsCount_zero",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据goodsCount=0",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 1,
+        "goodsCount": 0
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s3-goodsCount_one",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据goodsCount=1",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 1,
+        "goodsCount": 1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s3-goodsCount_huge",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据goodsCount=99999",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 1,
+        "goodsCount": 99999
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    },
+    {
+      "case_id": "F3-B-s3-goodsCount_negative",
+      "case_type": "boundary",
+      "scenario_id": "F3",
+      "step": 3,
+      "name": "修改购物项数据goodsCount=-1",
+      "method": "PUT",
+      "path": "/api/v1/shop-cart",
+      "need_auth": true,
+      "clear_auth": false,
+      "json": {
+        "cartItemId": 1,
+        "goodsCount": -1
+      },
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        2000,
+        5000,
+        5001,
+        416,
+        4100,
+        4000,
+        4400
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ApiScenarioFlow",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "name",
+    "description",
+    "preconditions",
+    "steps",
+    "dependencies"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "preconditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "includes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "复用其他 scenario_id 作为前置（如 P0）"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/step" }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/dependency" }
+    }
+  },
+  "definitions": {
+    "step": {
+      "type": "object",
+      "required": ["step", "name", "method", "path", "auth", "assertions"],
+      "additionalProperties": false,
+      "properties": {
+        "step": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string" },
+        "method": {
+          "type": "string",
+          "enum": ["GET", "POST", "PUT", "DELETE", "PATCH"]
+        },
+        "path": { "type": "string", "pattern": "^/" },
+        "auth": { "type": "boolean" },
+        "request": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path_params": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/definitions/valueRef" }
+            },
+            "query": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/definitions/valueRef" }
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/definitions/valueRef" }
+            }
+          }
+        },
+        "extracts": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/extract" }
+        },
+        "assertions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/assertion" }
+        },
+        "fallback": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/definitions/fallback" }
+          ]
+        },
+        "skip_if": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "valueRef": {
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["static", "dynamic", "derived", "context", "fallback"]
+        },
+        "value": {},
+        "from": { "type": "string" },
+        "transform": { "type": "string", "enum": ["md5", "unique_mobile", "str", "int"] },
+        "fallback_ref": { "type": "string" }
+      }
+    },
+    "extract": {
+      "type": "object",
+      "required": ["name", "from"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "from": { "type": "string" },
+        "match_by": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "transform": { "type": "string", "enum": ["int", "str", "float"] }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "status_code",
+            "result_code",
+            "json_keys",
+            "field_equals",
+            "field_not_empty",
+            "field_length",
+            "field_gte",
+            "list_not_empty",
+            "contains_goods_id",
+            "order_status"
+          ]
+        },
+        "expected": {},
+        "path": { "type": "string" },
+        "keys": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "min_length": { "type": "integer" }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "required": ["strategy", "data_ref"],
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": ["use_data", "create_then_retry"]
+        },
+        "data_ref": { "type": "string" },
+        "compensate_step": { "type": "integer" },
+        "description": { "type": "string" }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "required": ["param", "producer_step", "consumers"],
+      "additionalProperties": false,
+      "properties": {
+        "param": { "type": "string" },
+        "producer_step": { "type": ["integer", "string"] },
+        "producer_path": { "type": "string" },
+        "consumers": {
+          "type": "array",
+          "items": { "type": ["integer", "string"] }
+        },
+        "fallback_ref": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

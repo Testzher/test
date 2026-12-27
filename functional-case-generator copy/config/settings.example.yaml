@@ -1,0 +1,511 @@
+# =============================================================================
+# 功能用例生成器全局配置（示例模板）
+# 首次使用：cp config/settings.example.yaml config/settings.yaml
+# API Key 请通过环境变量 DASHSCOPE_API_KEY（或 .env）配置
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# LLM 通用配置（部分工具/适配器读取此段）
+# -----------------------------------------------------------------------------
+llm:
+  # LLM 提供方：openai = OpenAI/DashScope 兼容 HTTP；cursor = Cursor IDE SDK（已弃用）
+  provider: openai
+  # 模型名称（可随时修改；也可用环境变量 LLM_MODEL 覆盖）
+  model: qwen-plus
+  model_env: LLM_MODEL
+  # API 密钥；留空时读 DASHSCOPE_API_KEY
+  api_key: ""
+  api_key_env: DASHSCOPE_API_KEY
+  # 单次 LLM 请求超时（秒）
+  timeout: 600.0
+
+  # --- provider=openai：阿里云 DashScope 兼容模式 ---
+  # OpenAI 兼容接口地址（须含 /v1/chat/completions）
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+  base_url_env: LLM_BASE_URL
+  # 采样温度，越低输出越稳定（0~1）
+  temperature: 0.1
+  # 单次响应最大 token 数
+  max_tokens: 16384
+  # 请求失败后的最大重试次数
+  max_retries: 2
+
+# -----------------------------------------------------------------------------
+# 知识库（KB）检索配置：默认关闭；代码保留，可通过 --use-kb / API 参数临时开启
+# -----------------------------------------------------------------------------
+knowledge_base:
+  # 全局默认是否启用知识库检索
+  enabled: false
+  # 检索接口 URL 的环境变量名；设置后覆盖 default_url
+  retrieve_url_env: KB_RETRIEVE_URL
+  # 知识库检索接口默认地址
+  # 本机示例：http://127.0.0.1:8000/query
+  default_url: http://127.0.0.1:8000/query
+  # KB HTTP 超时的环境变量名
+  timeout_env: KB_TIMEOUT
+  # KB HTTP 默认超时（秒）；环境变量未设置时使用此值
+  default_timeout_sec: 120
+  # KB 认证 token 的环境变量名
+  api_token_env: KB_API_TOKEN
+  # 知识库分类根节点名称（用于检索过滤）
+  category: 产品类别
+  # 知识库分类完整路径（category 下的子路径）
+  category_path: 产品类别/需求文档
+  # 向量检索使用的嵌入模型
+  default_embed_model: bge-large
+  # 知识库问答侧使用的 LLM 模型（与用例生成模型可不同）
+  default_llm_model: gpt-4o-mini
+  # 每次检索返回的 Top-K 条数
+  default_k: 5
+  # 向量相似度阈值（0~1），低于此值的结果被过滤
+  default_similarity_threshold: 0.6
+  # 是否仅检索「已采纳」的样本；true 时只返回审核通过的用例
+  adopted_only: false
+  # 采纳状态过滤值；adopted_only=true 时可指定具体状态，留空表示不限
+  adoption_status:
+
+# -----------------------------------------------------------------------------
+# 功能用例生成专用 LLM 配置（CaseGenerator 读取此段，建议与上方 llm 保持一致）
+# -----------------------------------------------------------------------------
+qwen:
+  # LLM 提供方：openai = DashScope/OpenAI 兼容；cursor = Cursor IDE SDK（已弃用）
+  provider: openai
+  # 用例生成使用的模型名称（后续可改，如 qwen-max / qwen-turbo）
+  model: qwen-plus
+  model_env: LLM_MODEL
+  # API 密钥；留空时读 DASHSCOPE_API_KEY
+  api_key: ""
+  api_key_env: DASHSCOPE_API_KEY
+  # 单次用例生成 LLM 请求超时（秒）
+  timeout: 600.0
+
+  # --- provider=openai：阿里云 DashScope 兼容模式 ---
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+  base_url_env: LLM_BASE_URL
+  # 采样温度
+  temperature: 0.1
+  # 单次响应最大 token 数
+  max_tokens: 16384
+  # 请求失败后的最大重试次数
+  max_retries: 2
+
+# -----------------------------------------------------------------------------
+# Prompt 格式化与内容长度控制（CaseGenerator 构建/压缩 prompt 时使用）
+# -----------------------------------------------------------------------------
+format:
+  # 生成/优化用例时传给 LLM 的最大 token 数
+  max_tokens: 16384
+  # Prompt 采样温度（略高于 llm 段，允许适度多样性）
+  temperature: 0.2
+  # 内容字符数超过此阈值时启用分批生成（约 20K 字符 ≈ 50K tokens）
+  batch_threshold: 20000
+  # 是否启用内容压缩（截断/精简 KB、参考附录等以控制 prompt 体积）
+  enable_compression: true
+  # Prompt 总字符数上限（含 PRD 正文 + KB + 参考）
+  max_prompt_length: 55000
+  # 知识库检索结果注入 prompt 的最大字符数
+  max_kb_length: 4000
+  # 参考附录（全局规范等）注入 prompt 的最大字符数
+  max_reference_length: 2500
+  # 单条上下文片段（如术语表条目）的最大字符数
+  max_context_length: 800
+
+# -----------------------------------------------------------------------------
+# 测试用例生成流程与稳定性配置
+# -----------------------------------------------------------------------------
+test_case_generation:
+  # --- 低内存模式：缩小 prompt、及时释放缓冲，防止进程被 OOM 杀掉 ---
+  # 是否启用低内存模式
+  memory_efficient_mode: true
+  # 每处理完一个功能点后是否清空 KB 缓存
+  memory_clear_kb_each_feature: false
+  # 合并完成后是否主动触发 GC 释放内存
+  memory_release_after_merge: true
+  # 低内存模式下 prompt 最大字符数（覆盖 format.max_prompt_length）
+  memory_max_prompt_length: 55000
+  # 低内存模式下 LLM 最大 token 数（覆盖 format.max_tokens）
+  memory_max_tokens: 16384
+  # 低内存模式下 KB 缓存最大条目数
+  memory_kb_cache_max_size: 32
+
+  # --- 域守卫：过滤步骤语义不属于当前 PRD 模块的用例 ---
+  # 模块域信号最少命中次数；越高越宽松，减少误删
+  module_domain_guard_min_dominant_hits: 2
+
+  # --- 并发与超时 ---
+  # 功能点并发处理的最大线程数
+  max_workers: 2
+  # 全局超时（秒）：所有功能点并发任务的总等待上限（默认 3 小时）
+  global_timeout: 10800
+  # 单个功能点 LLM 任务超时（秒）
+  task_timeout: 900
+  # 强制中断卡死任务的超时（秒）
+  force_timeout: 1800
+
+  # --- 心跳监控：长任务运行时定期打印进度，便于排查卡死 ---
+  # 是否启用心跳日志
+  heartbeat_enabled: true
+  # 心跳打印间隔（秒）
+  heartbeat_interval: 60
+  # 是否使用简化并发模型（减少线程池复杂度）
+  simplified_concurrency: true
+
+  # --- KB 缓存：避免同一 PRD 重复检索知识库 ---
+  # 是否启用 KB 结果内存缓存
+  kb_cache_enabled: true
+  # KB 缓存最大条目数
+  kb_cache_max_size: 32
+
+  # --- 全局术语表：从 PRD 名词解释章节提取术语注入 prompt ---
+  # 是否启用全局术语表
+  global_glossary_enabled: true
+  # 术语表最多保留条目数
+  global_glossary_max_items: 30
+  # 术语表注入 prompt 的最大字符数
+  global_glossary_max_chars: 1500
+
+  # --- 需求结构化解析 + 场景分层（方法论步骤一/二）---
+  # 是否对 PRD 模块正文做结构化约束提取（前置条件、业务规则等）
+  structured_parse_enabled: true
+  # 结构化解析时单模块最大处理字符数
+  structured_parse_max_chars: 2000
+  # 是否启用场景分层（按 P0/P1 优先级与能力点拆分生成策略）
+  scenario_layer_enabled: true
+
+  # --- 能力点动态预算：按模块内可测能力点数量分配用例条数 ---
+  # 是否启用能力点预算（替代固定 8 条/模块上限）
+  capability_budget_enabled: true
+  # 每模块基础用例预算（与能力点数相乘前的保底值）
+  module_budget_base: 3
+  # 每个能力点额外分配的用例预算
+  module_budget_per_capability: 2
+
+  # --- 合并后裁剪：预算与从 PRD 动态抽取的条目数挂钩 ---
+  # 裁剪基础保留数
+  item_trim_base: 2
+  # 每抽取到 1 个可测条目额外保留的用例数
+  item_trim_per_item: 1
+  # 单模块合并后允许保留的用例总数上限
+  max_cases_per_module_total: 25
+  # 单能力点 P0 用例上限（通常为 1，保证核心路径覆盖）
+  max_cases_per_capability_p0: 1
+  # 单能力点 P1 用例上限
+  max_cases_per_capability_p1: 2
+
+  # --- 兼容旧配置（capability_budget_enabled=false 时 fallback 使用）---
+  # 单功能点 P0 用例上限
+  max_cases_per_feature_p0: 3
+  # 单功能点 P1 用例上限
+  max_cases_per_feature_p1: 4
+  # 单功能点用例总数上限
+  max_cases_per_feature_total: 8
+
+  # 是否在生成阶段裁剪超出预算的用例
+  trim_excess_cases_enabled: true
+  # 是否在合并后执行二次裁剪
+  post_merge_trim_enabled: true
+  # 合并后是否执行用例格式/语义校验
+  post_merge_validation_enabled: true
+  # 是否启用两阶段场景生成（先规划场景再逐条展开）
+  two_phase_scenario_enabled: true
+
+  # 按测试点清单生成（章节→字段/测试点→用例）
+  test_point_plan_enabled: true
+  test_point_post_merge_trim: false
+
+  # 可配置的场景矛盾规则；为空则仅用域信号动态检测
+  # 格式: [{"section_prefix": "3.9", "pattern": "正则", "reason": "原因"}]
+  scenario_incoherent_rules: []
+
+  # 结算/支付类模块关键词，用于 has_checkout_flow_signals 检测
+  # 电商示例：["结算", "支付", "订单确认", "下单"]；非电商场景留空
+  checkout_keywords: []
+
+  # 是否启用功能点白名单（仅对 PRD 标题列表中的模块生成用例）
+  feature_point_whitelist_enabled: true
+  # 是否启用能力点守卫（过滤非业务能力描述如分页/搜索/筛选/排序）
+  capability_guard_enabled: true
+  # 能力点守卫过滤的关键词列表
+  capability_guard_terms:
+    - 分页
+    - 搜索
+    - 筛选
+    - 排序
+
+  # 是否启用模块域守卫（步骤语义必须属于当前 PRD 模块，防跨模块幻觉）
+  module_domain_guard_enabled: true
+  # 校验前是否按步骤语义将错标用例重新归位到正确模块
+  semantic_reassign_enabled: true
+  # 模块裁剪保底数覆盖；key 为章节前缀，value 含 min_p0/min_total 等
+  # 示例: {"3.1": {"min_p0": 2, "min_total": 3}}
+  module_floor_overrides: {}
+
+  # 全局跨模块章节前缀；自动从 PRD 提取该前缀下所有子模块作为全局规范章节
+  # 默认 "2." 即第 2 章下的 2.1/2.2/... 均视为全局模块（参考附录 + 强制覆盖生成）
+  global_cross_section_prefix: "2."
+
+  # --- 裁剪策略 ---
+  # 是否按质量评分排序后保留高分用例
+  trim_quality_rank_enabled: true
+  # 每模块裁剪后至少保留的 P0 用例数
+  min_p0_per_module: 1
+  # 每模块裁剪后至少保留的用例总数
+  min_total_per_module: 1
+
+  # --- 参考内容按需注入（减少 prompt 体积）---
+  # 是否按需注入参考附录（而非全量拼入 prompt）
+  reference_on_demand_enabled: true
+  # 按需注入时参考内容的最大字符数
+  reference_on_demand_max_chars: 2500
+
+  # --- 产物落盘 ---
+  # 是否将生成结果上传到 MinIO；false 时仅写本地 --output 路径
+  save_to_minio: false
+  # 是否在输出文件名追加时间戳，避免覆盖历史用例文件
+  output_versioned: true
+
+  # --- 去重（全局）：检测到大量重复时触发 LLM 去重 + 本地指纹去重 ---
+  # 是否启用 LLM 全局去重
+  llm_dedup_enabled: true
+  # 是否强制全局 LLM 去重（即使未检测到重复也执行）
+  llm_dedup_force_global: false
+  # LLM 去重最大输入字符数；超过则跳过 LLM 去重，仅做本地指纹去重
+  # 建议：短文档 50000，中等 100000，长文档 150000
+  llm_dedup_max_length: 100000
+  # 是否启用本地指纹去重（不调用 LLM）
+  local_dedup_enabled: true
+
+  # --- 根治项：PRD 规范化 + 智能合并 + 内容指纹去重 ---
+  # 是否对 PRD 做结构规范化（### 3.x → ## 3.x 等）
+  prd_normalize_enabled: true
+  # 是否启用智能合并（多批次生成结果按模块合并）
+  smart_merge_enabled: true
+  # 是否启用内容指纹去重（基于步骤/预期文本相似度）
+  content_dedup_enabled: true
+  # 注：global_cross_modules / forced_generation_modules 已改为自动推导，
+  # 由 global_cross_section_prefix 控制，自动从 PRD 提取匹配前缀的模块
+
+  # 是否启用用户角色画像场景补充（从 PRD 角色章节生成场景变体）
+  persona_scenarios_enabled: true
+  # 是否启用场景连贯性守卫（检测步骤前后矛盾并剔除）
+  scenario_coherence_guard_enabled: true
+
+  # --- 功能点颗粒度：按业务模块 1 模块 1 次 LLM ---
+  # 单功能点正文最小字符数，低于此值可能合并到相邻模块
+  feature_balance_min_chars: 800
+  # 单功能点正文最大字符数，超过此值按段落拆分
+  feature_balance_max_chars: 8000
+  # 单功能点最多拆分为几个子块
+  feature_balance_max_splits: 2
+  # 是否将过短的功能点合并到相邻模块一起生成
+  feature_balance_merge_short: false
+
+  # 功能点排除列表：这些模块不单独生成用例，内容仅作参考附录
+  # 注：2.x 全局模块已由 global_cross_section_prefix 自动识别并排除
+  feature_generation_exclude:
+    - 文档引言
+    - 用户角色画像
+    - 名词解释
+    - 全局交互规范
+
+# -----------------------------------------------------------------------------
+# PRD（.docx）上传：从内嵌图片自动抽取需求要点并拼回正文
+# -----------------------------------------------------------------------------
+prd_docx:
+  # 是否对 docx 内嵌图片调用 VL 模型提取文字/流程信息
+  extract_images_for_vl: false
+  # VL 模型名称的环境变量名
+  vl_model_env: VL_MODEL
+  # VL 模型默认名称（环境变量未设置时使用）
+  default_vl_model: gpt-4o-mini
+  # 参与 VL 解析的图片最小字节数（过滤过小图标）
+  min_image_bytes: 2500
+  # 参与 VL 解析的图片最大字节数（过滤过大原图）
+  max_image_bytes: 6291456
+  # 单次 docx 最多处理的图片数量
+  max_images: 24
+
+# -----------------------------------------------------------------------------
+# 功能用例产物目录布局
+# -----------------------------------------------------------------------------
+artifact_layout:
+  functional_cases:
+    # 功能用例输出根目录（相对项目根）
+    output_root: output/functional_cases
+    # 正式生成结果子目录
+    generated_subdir: generated
+    # 临时/中间产物子目录
+    tmp_subdir: tmp
+    # PRD 提取/解析中间结果子目录
+    extraction_subdir: extraction
+    # 运行日志子目录
+    logs_subdir: logs
+
+# -----------------------------------------------------------------------------
+# MinIO 对象存储（save_to_minio=true 时用于上传生成结果）
+# -----------------------------------------------------------------------------
+minio:
+  # MinIO 服务地址的环境变量名
+  endpoint_env: MINIO_ENDPOINT
+  # MinIO 服务默认地址（host:port）
+  default_endpoint: 127.0.0.1:9000
+  # Access Key 的环境变量名
+  access_key_env: MINIO_ACCESS_KEY
+  # Access Key 默认值
+  default_access_key: minio
+  # Secret Key 的环境变量名
+  secret_key_env: MINIO_SECRET_KEY
+  # Secret Key 默认值
+  default_secret_key: minio123
+  # 存储桶名称的环境变量名
+  bucket_env: MINIO_BUCKET
+  # 存储桶默认名称
+  default_bucket: test-knowledge
+  # 是否使用 HTTPS 连接 MinIO
+  secure: false
+
+# -----------------------------------------------------------------------------
+# 需求文档（PRD Markdown）章节过滤规则
+# -----------------------------------------------------------------------------
+requirement_filtering:
+  # 核心章节标识：标题含这些关键词时视为「产品需求详述」起始，从此处提取功能点
+  core_section_indicators:
+    - 产品需求详述
+    - 产品需求详细说明
+    - 数据需求
+    - API接口定义
+    - 数据表结构
+
+  # 无效章节标识：标题含这些关键词的章节完全过滤，不参与用例生成
+  invalid_section_indicators:
+    - 目录
+    - 修订记录
+    - 嵌入图
+    - 状态
+    - 变更记录
+    - 文档信息
+    - 参考文档
+    - 术语表
+    - 附录
+    - 定义
+    - 缩写
+    - 审批记录
+    - 版本历史
+    - 变更历史
+    - 签字页
+    - 分发列表
+    - 引言
+    - 文档概述
+    - 读者对象
+    - 编写目的
+    - 标注说明
+
+  # 参考章节标识：这些章节不直接生成用例，仅作为上下文参考附录注入 prompt
+  reference_section_indicators:
+    - 概述
+    - 产品概述
+    - 项目概述
+    - 背景
+    - 项目背景
+    - 用户角色画像
+    - 名词解释
+    - 全局交互规范
+    - 页面导航体系
+    - 通用反馈机制
+    - 异常处理
+    - 权限与登录
+    - 用户描述
+    - 用户特征
+    - 目标用户
+    - 全局说明
+    - 通用说明
+    - 设计约束
+    - 产品架构
+    - 平台角色
+    - 功能点简介
+    - 系统角色
+    - 数据需求
+    - 验收指标
+    - 验收标准
+    - 性能
+    - 安全
+
+  # 业务状态扩展正则（可选）：PRD 结构化解析时追加到默认状态识别规则之后
+  # 生效条件：test_case_generation.structured_parse_enabled=true
+  # 作用：从 PRD 正文中抽取业务状态词，写入 prd_constraints.states 并注入 prompt，
+  #       帮助 LLM 按真实状态流转生成用例，减少漏场景
+  #
+  # 默认已内置识别（无需重复配置）：
+  #   - 登录态：登录 / 未登录 / 游客 / 会员 / 注册
+  #   - 前缀态：待xx、已xx、未xx（如 待审核、已发布、未读）
+  #   - 后缀态：xx中、完成、失败、成功、过期、关闭、取消、超时
+  #
+  # 填写说明：
+  #   - 每项为一段正则片段，内部用 | 表示「或」
+  #   - 留空 [] 表示仅用默认规则（通用后台/管理系统通常够用）
+  #   - 仅当 PRD 含行业特有状态词、默认规则匹配不到时再补充
+  #
+  # 示例（按需取消注释，勿同时保留多套）：
+  #
+  # 电商订单：
+  # state_line_extra_patterns:
+  #   - "待支付|已支付|待发货|已发货|已签收|退款中|已退款|已关闭"
+  #
+  # 审批流：
+  # state_line_extra_patterns:
+  #   - "草稿|待提交|审批中|已通过|已驳回|已撤回"
+  #
+  # 工单/客服：
+  # state_line_extra_patterns:
+  #   - "待受理|处理中|待回复|已解决|已关闭"
+  state_line_extra_patterns: []
+
+  # 其他主要章节标识：遇到这些标题时认为已离开核心需求章节，停止向下提取
+  other_main_sections:
+    - 数据需求
+    - 风险分析
+    - 验收指标
+    - 性能
+    - 安全
+    - 补充说明
+    - 待完善
+
+# -----------------------------------------------------------------------------
+# 本地记忆与反馈（YAML 沉淀 + prompt 注入 + 自动/人工提取）
+# -----------------------------------------------------------------------------
+memory:
+  # 总开关；false 时既不注入也不自动提取
+  enabled: true
+  # 记忆文件目录（相对项目根）
+  memory_dir: memory
+  # 生成结束后根据 quality_report / 优化 diff 自动更新 memory
+  auto_extract_after_run: true
+  # 生成时向 prompt 注入历史经验块
+  inject_enabled: true
+  # 注入块最大字符数
+  inject_max_chars: 3000
+  inject_module_patterns: true
+  inject_chain_patterns: true
+  inject_generation_patterns: true
+  inject_failure_cases: true
+  # 每模块最多注入反例条数
+  failure_case_max_items: 5
+  # 连续 N 次验证未再犯后可标记 suppressed（提取器预留）
+  suppress_after_verify: 5
+  # 用例采纳正负反馈注入
+  inject_case_adoption_feedback: true
+  case_adoption_positive_max: 2
+  case_adoption_negative_max: 3
+  # 知识库采纳正负反馈注入
+  inject_kb_adoption_feedback: true
+  kb_adoption_positive_max: 2
+  kb_adoption_negative_max: 3
+  kb_suppress_on_negative: true
+
+# -----------------------------------------------------------------------------
+# ui-aitest 一键执行（Web 改写并跑 pytest）
+# -----------------------------------------------------------------------------
+ui_aitest:
+  root: ""   # 可用环境变量 UI_AITEST_ROOT 覆盖；例：E:/0420/ui-aitest
+  python_exe: "python"
+  timeout_sec: 3600

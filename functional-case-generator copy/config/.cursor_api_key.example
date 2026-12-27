@@ -1,0 +1,2 @@
+# 将 Cursor User API Key 粘贴到下一行（不要引号），保存为 config/.cursor_api_key
+# 获取：Cursor → Settings → Integrations → User API Keys

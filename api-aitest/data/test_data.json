@@ -1,0 +1,185 @@
+{
+  "login_cases": [
+    {
+      "case_id": "login_ok",
+      "username": "13700002703",
+      "password": "123456789",
+      "expected_status": 200,
+      "expected_result_code": 2000
+    },
+    {
+      "case_id": "login_wrong_password",
+      "username": "13700002703",
+      "password": "wrong",
+      "expected_status": 200,
+      "expected_result_code": 4101,
+      "expected_msg_contains": "失败"
+    },
+    {
+      "case_id": "login_missing_username",
+      "username": "",
+      "password": "123456789",
+      "expected_status": 200,
+      "expected_result_code": 5001,
+      "expected_msg_contains": "手机号"
+    }
+  ],
+  "user_info_unauthorized": {
+    "expected_status": 200,
+    "expected_result_code": 4100
+  },
+  "user_disabled_placeholder": {
+    "username": "disabled_user",
+    "password": "demo_password",
+    "expected_status": 200,
+    "expected_result_code": 5001,
+    "expected_msg_contains": "手机号",
+    "note": "非法手机号触发参数校验；真实禁用用户需业务造数"
+  },
+  "search_happy": {
+    "keyword": "手机",
+    "expected_result_code": 2000,
+    "expected_http_status": 200
+  },
+  "search_with_order_by": {
+    "keyword": "手机",
+    "orderBy": "price",
+    "expected_result_code": 2000
+  },
+  "search_with_first_category": {
+    "firstCategoryId": 15,
+    "expected_result_code": 2000,
+    "expect_min_total": 1
+  },
+  "search_param_cases": [
+    {
+      "case_id": "missing_keyword",
+      "params": {},
+      "expected_result_code": 5000,
+      "expected_msg_contains": "参数"
+    },
+    {
+      "case_id": "empty_keyword",
+      "params": {"keyword": ""},
+      "expected_result_code": 5000,
+      "expected_msg_contains": "参数"
+    },
+    {
+      "case_id": "pageNumber_wrong_type",
+      "params": {"keyword": "手机", "pageNumber": "abc"},
+      "expected_result_code": 5000
+    },
+    {
+      "case_id": "goodsCategoryId_wrong_type",
+      "params": {"keyword": "手机", "goodsCategoryId": "xyz"},
+      "expected_result_code": 5000
+    },
+    {
+      "case_id": "pageNumber_zero_boundary",
+      "params": {"keyword": "手机", "pageNumber": 0},
+      "expected_result_code": 2000,
+      "expect_page_structure": true
+    },
+    {
+      "case_id": "pageNumber_one_boundary",
+      "params": {"keyword": "手机", "pageNumber": 1},
+      "expected_result_code": 2000,
+      "expect_page_structure": true
+    },
+    {
+      "case_id": "pageNumber_huge_boundary",
+      "params": {"keyword": "手机", "pageNumber": 99999},
+      "expected_result_code": 2000,
+      "expect_page_structure": true,
+      "expect_empty_list_only": true,
+      "note": "超大页 list 为空，但 totalCount 仍为命中总数"
+    },
+    {
+      "case_id": "keyword_too_long_boundary",
+      "params": {"keyword": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
+      "expected_result_code": 2000,
+      "expect_page_structure": true,
+      "expect_empty_list": true
+    }
+  ],
+  "search_auth_cases": [
+    {
+      "case_id": "no_token",
+      "mode": "no_token",
+      "params": {"keyword": "手机"},
+      "expected_result_code": 4100,
+      "expected_msg_contains": "登录"
+    },
+    {
+      "case_id": "invalid_token",
+      "mode": "invalid_token",
+      "params": {"keyword": "手机"},
+      "expected_result_code": 4100,
+      "expected_msg_contains": "登录"
+    },
+    {
+      "case_id": "expired_token_after_logout",
+      "mode": "expired_after_logout",
+      "params": {"keyword": "手机"},
+      "expected_result_code": 4100,
+      "expected_msg_contains": "认证"
+    },
+    {
+      "case_id": "no_permission_admin_token",
+      "mode": "admin_token",
+      "params": {"keyword": "手机"},
+      "expected_result_code": 4100,
+      "expected_msg_contains": "认证",
+      "note": "管理员 token 访问前台搜索视为无权限/无效认证（探测结果）"
+    }
+  ],
+  "search_business_cases": [
+    {
+      "case_id": "no_match_keyword",
+      "params": {"keyword": "__no_such_goods_xyz_999__"},
+      "expected_result_code": 2000,
+      "expect_empty_list": true
+    },
+    {
+      "case_id": "filter_by_first_category",
+      "params": {"firstCategoryId": 15},
+      "expected_result_code": 2000,
+      "expect_min_total": 1
+    },
+    {
+      "case_id": "filter_by_nonexistent_category",
+      "params": {"goodsCategoryId": 999999999},
+      "expected_result_code": 2000,
+      "expect_empty_list": true
+    },
+    {
+      "case_id": "order_by_new",
+      "params": {"keyword": "手机", "orderBy": "new"},
+      "expected_result_code": 2000,
+      "expect_min_total": 1
+    },
+    {
+      "case_id": "keyword_and_category_combo",
+      "params": {"keyword": "手机", "firstCategoryId": 15},
+      "expected_result_code": 2000,
+      "expect_min_total": 1
+    }
+  ],
+  "order_flow": {
+    "password": "123456",
+    "goods_count": 1,
+    "pay_type": 1,
+    "address": {
+      "cityName": "杭州市",
+      "defaultFlag": "1",
+      "detailAddress": "西湖区文三路自动化测试地址101",
+      "provinceName": "浙江省",
+      "regionName": "西湖区",
+      "userName": "自动化收件人"
+    },
+    "expected_http_status": 200,
+    "expected_result_code": 2000,
+    "order_status_pending_pay": 0,
+    "order_status_paid": 1
+  }
+}

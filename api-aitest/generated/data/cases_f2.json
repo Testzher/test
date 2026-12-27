@@ -1,0 +1,39 @@
+{
+  "scenario_id": "F2",
+  "name": "浏览 / 分类 / 搜索找货",
+  "flow_file": "api-flow-2.0-flows.yaml",
+  "generated_at": "2026-08-06T09:46:10",
+  "prompt": null,
+  "happy": [
+    {
+      "case_id": "F2-H01",
+      "case_type": "happy",
+      "scenario_id": "F2",
+      "name": "浏览 / 分类 / 搜索找货",
+      "description": "目标：验证无需下单即可完成的「找货」链路，并产出可复用的 `goodsId`。",
+      "prompt_note": null
+    }
+  ],
+  "negative": [
+    {
+      "case_id": "F2-N-s3-no_token",
+      "case_type": "negative",
+      "scenario_id": "F2",
+      "step": 3,
+      "name": "商品详情接口未登录",
+      "method": "GET",
+      "path": "/api/v1/goods/detail/{goodsId}",
+      "need_auth": false,
+      "clear_auth": true,
+      "json": null,
+      "params": null,
+      "expected_http_status": 200,
+      "expected_result_codes": [
+        416,
+        4100,
+        5000
+      ]
+    }
+  ],
+  "boundary": []
+}

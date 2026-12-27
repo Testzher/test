@@ -1,0 +1,15 @@
+# 任务 3 变更清单（无 git，手工整理）
+
+## 新建：src/execution/functional_case_parse.py
+
++ FunctionalCase dataclass（case_id, title, priority, feature, preconditions, steps, expected）
++ parse_functional_cases(md) -> list[FunctionalCase]
++ _split_case_chunks：按 ##### 用例ID / 用例编号 切块
++ _parse_case_block：块内解析字段
++ _strip_line_prefix / _parse_list_lines：剥 1. / - / * 等行前缀
++ preconditions 取自「用例依赖」或「前置条件」
++ title 默认等于 case_id
+
+## 新建：tests/test_functional_case_parse.py
+
++ test_parse_one_case：SAMPLE 单用例断言 case_id/priority/steps/expected

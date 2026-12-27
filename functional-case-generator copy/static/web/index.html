@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>功能用例生成器</title>
+  <style>
+    :root {
+      --bg: #f3f5f7;
+      --surface: #ffffff;
+      --text: #1a2332;
+      --muted: #5c6b7a;
+      --border: #d7dee6;
+      --accent: #0f6e56;
+      --accent-hover: #0b5744;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, #d9ebe4 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, #e4ebf3 0%, transparent 50%),
+        var(--bg);
+    }
+
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background: #fafbfc;
+      font-size: 0.9rem;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status {
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .status.error {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid #fecdca;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .status.ok {
+      color: var(--accent);
+    }
+
+    .panel {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 650;
+    }
+
+    input[type="url"],
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fafbfc;
+      color: var(--text);
+    }
+
+    input[type="url"]:focus,
+    input[type="text"]:focus {
+      outline: 2px solid rgba(15, 110, 86, 0.25);
+      border-color: var(--accent);
+    }
+
+    #report-link {
+      display: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    #report-link:hover {
+      text-decoration: underline;
+    }
+
+    #report-link.visible {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>功能用例生成器</h1>
+    <p class="lead">上传需求 / PRD 文档，一键生成功能测试用例并下载 XMind 文件。</p>
+
+    <form id="generate-form">
+      <label>
+        需求文档
+        <span class="hint">支持 .doc / .docx / .md / .txt</span>
+        <input id="file-input" type="file" name="file" accept=".doc,.docx,.md,.txt,.markdown" required />
+      </label>
+
+      <button id="submit-btn" type="submit">生成并下载 XMind</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <section class="panel" id="execute-panel" aria-label="执行用例">
+      <h2>执行用例</h2>
+      <label>
+        BASE_URL
+        <span class="hint">被测站点地址；可留空则用 ui-aitest/.env</span>
+        <input
+          id="base-url-input"
+          type="text"
+          name="base_url"
+          placeholder="被测地址，可留空则用 ui-aitest/.env"
+          autocomplete="url"
+        />
+      </label>
+      <button id="execute-btn" type="button" disabled>执行用例</button>
+      <div id="exec-status" class="status" role="status" aria-live="polite"></div>
+      <a id="report-link" href="#" target="_blank" rel="noopener noreferrer">打开报告</a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("generate-form");
+      const fileInput = document.getElementById("file-input");
+      const submitBtn = document.getElementById("submit-btn");
+      const statusEl = document.getElementById("status");
+      const baseUrlInput = document.getElementById("base-url-input");
+      const executeBtn = document.getElementById("execute-btn");
+      const execStatusEl = document.getElementById("exec-status");
+      const reportLink = document.getElementById("report-link");
+
+      let lastRunId = null;
+      const POLL_MS = 2000;
+
+      function setStatus(message, type) {
+        statusEl.textContent = message || "";
+        statusEl.className = "status" + (type ? " " + type : "");
+      }
+
+      function setExecStatus(message, type) {
+        execStatusEl.textContent = message || "";
+        execStatusEl.className = "status" + (type ? " " + type : "");
+      }
+
+      function hideReportLink() {
+        reportLink.classList.remove("visible");
+        reportLink.removeAttribute("href");
+      }
+
+      function showReportLink(url) {
+        if (!url) {
+          hideReportLink();
+          return;
+        }
+        reportLink.href = url;
+        reportLink.classList.add("visible");
+      }
+
+      function sleep(ms) {
+        return new Promise(function (resolve) {
+          setTimeout(resolve, ms);
+        });
+      }
+
+      function formatJobSummary(job) {
+        const rewrite = job.rewrite || {};
+        const execution = job.execution || {};
+        const parts = [
+          "改写 total=" + (rewrite.total != null ? rewrite.total : 0) +
+            " ok=" + (rewrite.ok != null ? rewrite.ok : 0) +
+            " failed=" + (rewrite.failed != null ? rewrite.failed : 0),
+          "执行 passed=" + (execution.passed != null ? execution.passed : 0) +
+            " failed=" + (execution.failed != null ? execution.failed : 0) +
+            " exit_code=" +
+            (execution.exit_code != null ? execution.exit_code : "null"),
+        ];
+        if (job.message) parts.push(job.message);
+        return parts.join("；");
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename || "test_cases.xmind";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function filenameFromDisposition(header, fallback) {
+        if (!header) return fallback;
+        const utf8 = /filename\*\s*=\s*UTF-8''([^;]+)/i.exec(header);
+        if (utf8 && utf8[1]) {
+          try {
+            return decodeURIComponent(utf8[1].trim());
+          } catch (_) {}
+        }
+        const plain = /filename\s*=\s*"?([^";]+)"?/i.exec(header);
+        if (plain && plain[1]) return plain[1].trim();
+        return fallback;
+      }
+
+      async function parseError(response) {
+        try {
+          const data = await response.json();
+          if (typeof data.detail === "string") return data.detail;
+          if (Array.isArray(data.detail)) {
+            return data.detail.map(function (item) {
+              return item.msg || JSON.stringify(item);
+            }).join("；");
+          }
+          return JSON.stringify(data);
+        } catch (_) {
+          return "请求失败（HTTP " + response.status + "）";
+        }
+      }
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) {
+          setStatus("请先选择需求文档。", "error");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        submitBtn.disabled = true;
+        setStatus("生成中，请稍候…（可能需要一两分钟）");
+        hideReportLink();
+
+        try {
+          const response = await fetch("/generate-test-cases/", {
+            method: "POST",
+            body: formData,
+          });
+
+          if (!response.ok) {
+            throw new Error(await parseError(response));
+          }
+
+          const contentType = (response.headers.get("Content-Type") || "").toLowerCase();
+          if (contentType.includes("application/json") || contentType.includes("text/")) {
+            throw new Error(
+              "接口返回了 JSON/文本而非 XMind 文件。请确认已重启最新服务（python -m src.app --api --port 8000），且未占用旧进程。"
+            );
+          }
+
+          const blob = await response.blob();
+          if (!blob || blob.size === 0) {
+            throw new Error("下载内容为空，请检查生成日志或 API Key。");
+          }
+
+          const head = new Uint8Array(await blob.slice(0, Math.min(64, blob.size)).arrayBuffer());
+          const isZip = head.length >= 2 && head[0] === 0x50 && head[1] === 0x4b; // PK
+          const looksJson =
+            head.length > 0 &&
+            (head[0] === 0x7b || head[0] === 0x5b); // { or [
+          if (!isZip || looksJson) {
+            let hint = "下载内容不是有效的 XMind（ZIP）文件。";
+            if (looksJson) {
+              try {
+                const text = await blob.text();
+                const data = JSON.parse(text);
+                if (data && data.detail) hint = String(data.detail);
+                else if (data && data.message && !data.test_cases)
+                  hint =
+                    "旧版接口返回了空用例 JSON，未生成 XMind。请杀掉占用 8000 端口的旧进程后重启服务。";
+              } catch (_) {}
+            }
+            throw new Error(hint);
+          }
+
+          const fallback =
+            file.name.replace(/\.[^.]+$/, "") + "_test_cases.xmind";
+          const filename = filenameFromDisposition(
+            response.headers.get("Content-Disposition"),
+            fallback
+          );
+          downloadBlob(blob, filename);
+          setStatus("生成成功，已开始下载：" + filename, "ok");
+
+          lastRunId = response.headers.get("X-Run-Id");
+          if (lastRunId) {
+            executeBtn.disabled = false;
+            setExecStatus("已生成，可填写 BASE_URL 后执行用例。run_id=" + lastRunId, "ok");
+          } else {
+            executeBtn.disabled = true;
+            setExecStatus("未返回 run_id，请重启服务后再生成。", "error");
+          }
+        } catch (err) {
+          setStatus(err.message || String(err), "error");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      executeBtn.addEventListener("click", async function () {
+        if (!lastRunId) return;
+
+        executeBtn.disabled = true;
+        hideReportLink();
+        setExecStatus("正在启动执行任务…");
+
+        try {
+          const fd = new FormData();
+          fd.append("run_id", lastRunId);
+          fd.append("base_url", (baseUrlInput.value || "").trim());
+
+          const start = await fetch("/execute-test-cases/", {
+            method: "POST",
+            body: fd,
+          });
+          if (!start.ok) {
+            throw new Error(await parseError(start));
+          }
+
+          const startData = await start.json();
+          const jobId = startData && startData.job_id;
+          if (!jobId) {
+            throw new Error("未返回 job_id，请检查服务是否为最新版本。");
+          }
+
+          setExecStatus("任务已创建（job_id=" + jobId + "），等待执行…");
+
+          while (true) {
+            await sleep(POLL_MS);
+            const poll = await fetch("/execute-test-cases/" + encodeURIComponent(jobId));
+            if (!poll.ok) {
+              throw new Error(await parseError(poll));
+            }
+            const job = await poll.json();
+            const status = job.status || "";
+
+            if (status === "pending") {
+              setExecStatus("排队中… job_id=" + jobId);
+            } else if (status === "rewriting") {
+              setExecStatus("正在改写用例（rewriting）… job_id=" + jobId);
+            } else if (status === "running") {
+              setExecStatus("正在执行用例（running）… job_id=" + jobId);
+            } else if (status === "done") {
+              setExecStatus("执行完成。" + formatJobSummary(job), "ok");
+              if (job.report_url) showReportLink(job.report_url);
+              break;
+            } else if (status === "failed") {
+              setExecStatus("执行失败。" + formatJobSummary(job), "error");
+              break;
+            } else {
+              setExecStatus("未知状态：" + status + "。" + formatJobSummary(job), "error");
+              break;
+            }
+          }
+        } catch (err) {
+          setExecStatus(err.message || String(err), "error");
+        } finally {
+          executeBtn.disabled = !lastRunId;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
